@@ -12,9 +12,9 @@ const JUGAR = {
   proxy: '',
   // Entrar sin pulsar el botón del cliente. Solo funciona con el cliente propio (allowAutoConnect).
   entrarSolo: false,
-  // false: el servidor aún no está abierto al público y la página lo dice. Se pone true el día que abre.
-  // Para probar antes: jugar.html?probar=1. Contra el servidor de este PC: jugar.html?probar=local
-  abierto: false,
+  // true: abierto al público desde el 11 de diciembre de 2026. Con false, la página dice que está cerrado
+  // y no deja entrar. Para probar cerrado: jugar.html?probar=1. Contra el servidor de este PC: jugar.html?probar=local
+  abierto: true,
   // Lo que se le pide al cliente para que se vea como el juego de siempre:
   // sin el recuadro de depuración y con el pack del servidor puesto sin preguntar.
   // Cada valor viaja como JSON; un valor mal escrito deja el cliente sin cargar.
