@@ -8,8 +8,9 @@ const JUGAR = {
   // La versión que habla el cliente web. El servidor la admite con ViaBackwards.
   // La 1.21.5 y no una anterior: ViaVersion avisa de que el protocolo de la 1.20.5 a la 1.21.4 se deja engañar.
   version: '1.21.5',
-  // Pasarela propia. Vacío: la del cliente.
-  proxy: '',
+  // La pasarela. Va escrita porque el servidor solo deja entrar a la gente que llega por ella: es la misma que está en
+  // tools/navegador/config.yml. Cambiar una sin la otra deja a todo el mundo fuera.
+  proxy: 'https://proxy.mcraft.fun',
   // Entrar sin pulsar el botón del cliente. Solo funciona con el cliente propio (allowAutoConnect).
   entrarSolo: false,
   // true: abierto al público desde el 11 de diciembre de 2026. Con false, la página dice que está cerrado
@@ -18,7 +19,9 @@ const JUGAR = {
   // Lo que se le pide al cliente para que se vea como el juego de siempre:
   // sin el recuadro de depuración y con el pack del servidor puesto sin preguntar.
   // Cada valor viaja como JSON; un valor mal escrito deja el cliente sin cargar.
-  ajustes: { renderDebug: 'none', serverResourcePacks: 'always' },
+  ajustes: { renderDebug: 'none', serverResourcePacks: 'always', inventoryJei: false, inventoryNotes: false },
+  // Lo nuestro dentro del cliente: los menús del servidor como pantallas. El cliente se lo pide a esta página.
+  dentro: { codigo: 'js/en-el-juego.js?v=1', estilo: 'css/en-el-juego.css?v=1' },
   // Distancia de visión, en chunks. El botón del lanzador pasa de una a otra.
   vistas: [['Corta', 3], ['Normal', 6], ['Lejos', 10]],
   // Desde este ancho de ventana, en píxeles, el cliente enseña solo la tecla «Jugar».
@@ -71,15 +74,28 @@ const JUGAR = {
     botonVista.textContent = 'Distancia de visión: ' + JUGAR.vistas[vista][0];
     botonCompleta.textContent = 'Pantalla completa: ' + (completa ? 'Sí' : 'No');
     botonCompleta.hidden = !puedeCompleta;
-    if (fuera) fuera.href = direccion(valido(nombre.value) ? nombre.value.trim() : '');
+    if (fuera) fuera.href = direccion(valido(nombre.value) ? nombre.value.trim() : '', true);
   }
 
   function valido(texto) {
     return /^[A-Za-z0-9_]{3,16}$/.test(String(texto).trim());
   }
 
-  function direccion(quien) {
+  // El cliente pregunta a la página que lo lleva dentro si trae algo. Solo se le contesta a él.
+  const origenCliente = new URL(JUGAR.cliente).origin;
+  const leer = (cual) => fetch(cual).then((respuesta) => (respuesta.ok ? respuesta.text() : Promise.reject(respuesta.status)));
+  const dentro = Promise.all([leer(JUGAR.dentro.codigo), leer(JUGAR.dentro.estilo)])
+    .then(([codigo, estilo]) => [{ name: 'preguntones', version: '1', scriptMainUnstable: codigo, stylesGlobal: estilo }])
+    .catch(() => []);
+  window.addEventListener('message', (evento) => {
+    if (evento.origin !== origenCliente || evento.source !== marco.contentWindow) return;
+    if (!evento.data || evento.data.type !== 'mwc:modsRequest') return;
+    dentro.then((mods) => evento.source.postMessage({ type: 'mwc:modsResponse', mods }, origenCliente));
+  });
+
+  function direccion(quien, suelto) {
     const datos = new URLSearchParams();
+    if (!suelto) datos.set('parentFrameMods', '1');
     datos.set('ip', enLocal ? JUGAR.local.servidor : JUGAR.servidor);
     datos.set('version', JUGAR.version);
     const pasarela = enLocal ? JUGAR.local.proxy : JUGAR.proxy;
@@ -110,6 +126,8 @@ const JUGAR = {
   }
 
   function empezar(quien) {
+    // Para hablar con la pasarela de este PC, el navegador pide que la página se lo permita al marco.
+    if (enLocal) marco.allow += '; local-network-access; loopback-network; local-network';
     guardado.poner('nombre', quien);
     if (completa) pantallaCompleta();
     marco.src = direccion(quien);
