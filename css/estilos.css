@@ -240,6 +240,12 @@ main,
   background: rgba(61, 255, 122, 0.12);
 }
 
+/* Jugar es la puerta principal: en la cabecera se ve desde cualquier página. */
+.menu a[href="jugar.html"]:not([aria-current]) {
+  color: var(--hierba);
+  box-shadow: inset 0 0 0 1px rgba(61, 255, 122, 0.45);
+}
+
 .antetitulo {
   display: none;
 }
@@ -533,6 +539,7 @@ main.envoltorio {
 }
 
 .voto {
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--linea);
   border-radius: 22px;
@@ -1293,6 +1300,11 @@ main.envoltorio {
   color: var(--hierba);
 }
 
+/* Una línea con frase entera, y no «cosa · cifra», va en un párrafo para que no se salga en el móvil. */
+.cuenta li.frase {
+  display: block;
+}
+
 .cuenta .nota {
   margin-top: 0.8rem;
   color: #8ea898;
@@ -1733,4 +1745,288 @@ ul.etiquetas {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Portada con el tráiler arriba y la página de jugar en el navegador. */
+.trailer-portada {
+  margin: 0 0 1.5rem;
+}
+
+.boton-jugar {
+  font-size: 1.15em;
+  padding-inline: 1.6em;
+}
+
+/* Jugar: un lanzador a pantalla entera, como el menú de un juego, y al entrar el juego ocupa toda la ventana. */
+.pagina-juego {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: #050b08;
+}
+
+.lanzador {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 1rem 1rem 1.25rem;
+  overflow: hidden;
+}
+
+.lanzador-fondo {
+  position: absolute;
+  inset: -5%;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(3, 9, 6, 0.5) 0%, rgba(3, 9, 6, 0.76) 55%, rgba(3, 9, 6, 0.95) 100%),
+    url("../img/hero-plaza.jpg") center / cover no-repeat;
+  filter: blur(3px);
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lanzador-fondo {
+    animation: lanzador-paseo 70s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes lanzador-paseo {
+  from {
+    transform: scale(1.04) translateX(-1.5%);
+  }
+
+  to {
+    transform: scale(1.1) translateX(1.5%);
+  }
+}
+
+.lanzador-caja {
+  display: grid;
+  gap: 0.55rem;
+  width: min(26rem, 100%);
+  text-align: center;
+}
+
+.lanzador a:not(.tecla) {
+  color: var(--hierba);
+}
+
+.lanzador-marca {
+  justify-self: center;
+  line-height: 0;
+}
+
+.lanzador-marca img {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 0 18px rgba(61, 255, 122, 0.45));
+}
+
+.lanzador-titulo {
+  margin: 0;
+  font-family: "Silkscreen", sans-serif;
+  font-size: clamp(2.1rem, 9vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #fff;
+  text-shadow: 0 4px 0 #0c2b19, 0 0 28px rgba(61, 255, 122, 0.35);
+}
+
+.lanzador-lema {
+  margin: 0 0 0.6rem;
+  color: #cfe6d7;
+}
+
+.lanzador-aviso {
+  margin: 0.4rem 0 0.6rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid rgba(246, 196, 69, 0.55);
+  background: rgba(6, 14, 10, 0.86);
+  color: #f3ecd4;
+  text-align: left;
+}
+
+.lanzador-entrada {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.lanzador-etiqueta {
+  font-family: "Silkscreen", sans-serif;
+  font-size: 0.82rem;
+  color: #b9d8c4;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.lanzador-nombre {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid #5f7d6b;
+  border-radius: 0;
+  background: #020604;
+  color: #fff;
+  font: 600 1.1rem "Outfit", "Segoe UI", sans-serif;
+}
+
+.lanzador-nombre::placeholder {
+  color: #6f8a7a;
+  font-weight: 400;
+}
+
+.lanzador-nombre:focus-visible {
+  border-color: #fff;
+  outline: 2px solid var(--hierba);
+  outline-offset: 0;
+}
+
+.lanzador-nombre[aria-invalid="true"] {
+  border-color: #ff8a8a;
+}
+
+.lanzador-ayuda,
+.lanzador-error {
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.lanzador-ayuda {
+  color: #a9c6b4;
+}
+
+.lanzador-error {
+  color: #ffb3b3;
+  font-weight: 600;
+}
+
+/* Las teclas del lanzador: bloques con bisel, apiladas como las opciones de un menú de juego. */
+.tecla {
+  display: block;
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border: 2px solid #020604;
+  border-radius: 0;
+  background: linear-gradient(180deg, #3c5747 0%, #27392f 100%);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.22), inset -2px -3px 0 rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-family: "Silkscreen", sans-serif;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.tecla:hover,
+.tecla:focus-visible {
+  background: linear-gradient(180deg, #4c7059 0%, #2f4a3b 100%);
+  outline: 2px solid #fff;
+  outline-offset: 0;
+  color: #fdf3b0;
+}
+
+.tecla:active {
+  box-shadow: inset 2px 3px 0 rgba(0, 0, 0, 0.45);
+  transform: translateY(1px);
+}
+
+.tecla-principal {
+  padding-block: 0.95rem;
+  background: linear-gradient(180deg, #46c468 0%, #2a8f46 100%);
+  font-size: 1.3rem;
+}
+
+.tecla-principal:hover,
+.tecla-principal:focus-visible {
+  background: linear-gradient(180deg, #5cdb7e 0%, #33a653 100%);
+  color: #fff;
+}
+
+.lanzador-mas {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tecla-media {
+  padding: 0.62rem 0.5rem;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 30rem) {
+  .lanzador-mas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.lanzador-nota {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  color: #c5d9cc;
+  text-align: left;
+}
+
+.lanzador-legal {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: #86a092;
+}
+
+.partida {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+}
+
+.partida[hidden] {
+  display: none;
+}
+
+.marco-juego {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+/* Dos botones pequeños arriba, casi invisibles hasta que se acerca el ratón. */
+.partida-barra {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  gap: 2px;
+  opacity: 0.28;
+  transform: translateX(-50%);
+  transition: opacity 0.15s;
+}
+
+.partida-barra:hover,
+.partida-barra:focus-within {
+  opacity: 1;
+}
+
+.partida-barra button {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-top: 0;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font: 400 0.72rem "Silkscreen", sans-serif;
+  cursor: pointer;
+}
+
+.jugando {
+  overflow: hidden;
+}
+
+.jugando .lanzador {
+  visibility: hidden;
 }

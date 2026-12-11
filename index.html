@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Preguntones: un servidor de Minecraft</title>
-  <meta name="description" content="Servidor de Minecraft Java en español, 26.1, 26.2 o 26.3. Tu casa en el barrio, el survival con el dragón y la XO los sábados. Sin cuenta de Minecraft. Jugar es gratis. Dirección: play.preguntones.es.">
+  <meta name="description" content="Servidor de Minecraft en español. Se entra desde el navegador, sin instalar nada, o con Minecraft Java 26.1, 26.2 o 26.3. Un mundo que no se borra, tu terreno donde quieras y la XO los sábados. Sin cuenta de Minecraft. Jugar es gratis. Dirección: play.preguntones.es.">
   <meta name="theme-color" content="#07140e">
   <link rel="icon" href="img/marca.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,8 +20,9 @@
       <button class="menu-abrir" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="cuando-cerrado">Menú</span><span class="cuando-abierto">Cerrar</span></button>
       <nav class="menu" id="menu-principal" aria-label="Principal">
         <a href="index.html" aria-current="page">Inicio</a>
+        <a href="jugar.html">Jugar</a>
         <a href="entrar.html">Cómo entrar</a>
-        <a href="plano.html">El plano</a>
+        <a href="plano.html">El mundo</a>
         <a href="normas.html">Normas</a>
         <a href="tienda.html">Tienda</a>
         <a href="https://discord.gg/ZjcnvSkqsQ" data-campo="discord" data-campo-modo="solo-href">Discord</a>
@@ -29,44 +30,36 @@
     </div>
   </header>
   <main id="contenido" class="envoltorio" tabindex="-1">
-    <section class="portada" aria-labelledby="titulo">
+    <section class="portada portada-trailer" aria-labelledby="titulo">
       <span class="rombo rombo-a" aria-hidden="true"></span>
       <span class="rombo rombo-b" aria-hidden="true"></span>
-      <div class="emblema">
-        <img src="img/marca.jpg" alt="">
-      </div>
-      <p class="estado"><span class="punto" aria-hidden="true"></span> Minecraft Java · <span data-campo="clientes">26.1, 26.2 o 26.3</span> · sin cuenta de Minecraft</p>
+      <figure class="trailer trailer-portada">
+        <video controls playsinline preload="metadata" width="1920" height="1080" poster="img/trailer.jpg?v=2">
+          <source src="video/preguntones-trailer.mp4?v=2" type="video/mp4">
+        </video>
+      </figure>
+      <p class="estado"><span class="punto" aria-hidden="true"></span> Minecraft · en el navegador o con Java · sin cuenta de Minecraft</p>
       <h1 id="titulo">Preguntones</h1>
-      <p class="entradilla">Un servidor de Minecraft en español. Te compras una parcela en el barrio, construyes tu casa y sales al survival a picar, pelear y cazar al dragón. Jugar es gratis.</p>
+      <p class="entradilla">Un servidor de Minecraft en español. Apareces en el pueblo, sales al mundo y marcas tu terreno donde quieras. Lo que construyes no se borra. Jugar es gratis.</p>
       <div class="portada-acciones">
+        <a class="boton boton-jugar" href="jugar.html">Jugar ahora en el navegador</a>
         <button class="ip-capsula" id="copiar-ip" type="button" data-copiar-ip>
           <span class="ip-icono" aria-hidden="true"></span>
           <span data-campo="hostname">play.preguntones.es</span>
           <span class="ip-accion">Copiar</span>
         </button>
         <p class="copiado" id="copiado" hidden>Copiado. Pégalo en Multijugador, en Dirección del servidor.</p>
-        <a class="boton" href="entrar.html">Cómo entrar</a>
+        <a class="boton boton-linea" href="entrar.html">Entrar con Minecraft Java</a>
         <a class="boton boton-discord" href="https://discord.gg/ZjcnvSkqsQ" data-campo="discord" data-campo-modo="solo-href"><span class="icono-discord" aria-hidden="true"></span> Unirse al Discord</a>
-        <a class="boton boton-tienda" href="tienda.html">Ver la tienda</a>
       </div>
-      <p class="meta-juego">Entras con Minecraft Java de la <strong data-campo="clientes">26.1, 26.2 o 26.3</strong>, en el ordenador, y Discord. La cuenta de Minecraft no hace falta.</p>
-    </section>
-
-    <section class="seccion" aria-labelledby="el-video">
-      <p class="kicker">El tráiler</p>
-      <h2 class="titulo" id="el-video">La plaza, el barrio y el survival</h2>
-      <p class="seccion-texto">La plaza donde apareces, el herrero, las parcelas y lo que hay fuera del barrio.</p>
-      <figure class="trailer">
-        <video controls playsinline preload="metadata" width="1920" height="1080" poster="img/trailer.jpg?v=2">
-          <source src="video/preguntones-trailer.mp4?v=2" type="video/mp4">
-        </video>
-      </figure>
-      <p class="seccion-texto">El tráiler está también en <a href="https://youtu.be/c2yRTFU8DyI">YouTube</a>. Hay un corte en vertical, más corto, en <a href="https://www.youtube.com/shorts/kSbcU1XrGAg">Shorts</a> y en <a href="https://www.tiktok.com/@preguntones.es/video/7710188277638171926">TikTok</a>.</p>
+      <p class="meta-juego">Sin instalar nada: pulsas Jugar, eliges un nombre y estás dentro. Con Minecraft Java de la <strong data-campo="clientes">26.1, 26.2 o 26.3</strong> se ve mejor. La cuenta de Minecraft no hace falta.</p>
+      <p class="meta-juego">El tráiler está también en <a href="https://youtu.be/c2yRTFU8DyI">YouTube</a>, y hay un corte en vertical en <a href="https://www.youtube.com/shorts/kSbcU1XrGAg">Shorts</a> y en <a href="https://www.tiktok.com/@preguntones.es/video/7710188277638171926">TikTok</a>.</p>
     </section>
 
     <section class="seccion" aria-labelledby="pasos">
       <p class="kicker">Para entrar</p>
-      <h2 class="titulo" id="pasos">Cuatro pasos y estás dentro</h2>
+      <h2 class="titulo" id="pasos">Con Minecraft Java, cuatro pasos</h2>
+      <p class="seccion-texto">Desde el navegador no hace falta ninguno: pulsa <a href="jugar.html">Jugar</a>, elige un nombre y, la primera vez, invéntate una contraseña.</p>
       <ol class="pasos-foto">
         <li>
           <img src="img/paso-1-java.jpg" alt="Un ordenador con un bloque de hierba en la pantalla">
@@ -86,18 +79,36 @@
           <img src="img/paso-3-pack.jpg" alt="Un cofre abierto del que salen bloques, con una marca verde encima">
           <div class="paso-texto">
             <h3>Acepta el pack</h3>
-            <p>Al conectar, dale a Sí. Sin el pack no se entra.</p>
+            <p>Al conectar, dale a Sí. Con el pack se ven los objetos del servidor.</p>
           </div>
         </li>
         <li>
           <img src="img/paso-4-discord.jpg" alt="Un candado de oro abriéndose bajo un bocadillo con cuatro casillas">
           <div class="paso-texto">
-            <h3>Vincula Discord</h3>
-            <p>La primera vez, cuatro cifras en Discord y te inventas una contraseña.</p>
+            <h3>Crea tu contraseña</h3>
+            <p>La primera vez, /register y una contraseña, dos veces. Después, /login.</p>
           </div>
         </li>
       </ol>
       <p class="mas-enlace"><a class="boton boton-linea" href="entrar.html">Verlo paso a paso</a></p>
+    </section>
+
+    <section class="seccion" aria-labelledby="mundo">
+      <div class="franja">
+        <img src="img/hero-plaza.jpg" alt="La plaza del pueblo al atardecer, con un interrogante verde y oro, un pozo y casas de colores alrededor">
+        <div class="franja-texto">
+          <p class="kicker">El mundo</p>
+          <h2 class="titulo" id="mundo">Un mundo que no se borra</h2>
+          <ul class="lista-corta">
+            <li><strong>El pueblo.</strong> Está en el centro. Apareces en su plaza. Ahí no se construye.</li>
+            <li><strong>El mundo.</strong> Alrededor, el mundo natural. Va en pacífico: no salen monstruos. Lo que construyes ahí no se pierde.</li>
+            <li><strong>Tu terreno.</strong> A partir de 120 bloques del centro lo marcas donde quieras, con la pala de oro.</li>
+            <li><strong>El mapa de recursos.</strong> Ahí están los monstruos, el Nether, el End y el dragón. Se renueva cada temporada, unas nueve semanas, y lo construido allí se pierde.</li>
+            <li><strong>Temporada 1.</strong> Del 26 de diciembre de 2026 al 6 de marzo de 2027.</li>
+          </ul>
+          <p class="mas-enlace"><a class="boton boton-linea" href="plano.html">Cómo se marca un terreno</a></p>
+        </div>
+      </div>
     </section>
 
     <section class="seccion" aria-labelledby="que-hay">
@@ -105,12 +116,12 @@
       <h2 class="titulo" id="que-hay">Qué se hace aquí</h2>
       <div class="cartas">
         <article class="carta">
-          <img src="img/barrio.jpg" alt="Casas de distintos colores separadas por caminos de tierra, y una pala de oro en una parcela libre">
+          <img src="img/mascota.jpg" alt="Un personaje con una pala de oro en las manos, de pie sobre la hierba, de noche, junto a un farol">
           <div class="carta-cuerpo">
-            <p class="chip">Barrio</p>
-            <h3>Tu casa</h3>
-            <p>La primera vez que entras te dan una pala de oro. Clic derecho en una parcela libre y es tuya. La primera cuesta 250 duros. Lo que construyes en el barrio no se borra.</p>
-            <p><a href="plano.html">El plano</a> marca las libres, las reservadas y las que están en venta.</p>
+            <p class="chip">El mundo</p>
+            <h3>Tu terreno</h3>
+            <p>La primera vez que entras te dan una pala de oro y 256 bloques de regalo: un 16×16. Clic derecho en una esquina y en la contraria, y ese suelo es tuyo. Más bloques, con duros.</p>
+            <p><a href="plano.html">El mundo</a> explica dónde se marca y cuánto cuesta.</p>
           </div>
         </article>
         <article class="carta">
@@ -118,7 +129,7 @@
           <div class="carta-cuerpo">
             <p class="chip chip-oro">Plaza</p>
             <h3>El Herrero</h3>
-            <p>Sube tu espada, tu armadura o tu pico de +0 a +9. Cada intento cuesta unos pocos duros y, si sale mal, puedes perder la pieza.</p>
+            <p>Sube tu espada, tu armadura o tu pico de +0 a +9. Cada intento cuesta de 20 a 80 duros y, si sale mal, puedes perder la pieza.</p>
           </div>
         </article>
         <article class="carta">
@@ -126,23 +137,23 @@
           <div class="carta-cuerpo">
             <p class="chip chip-oro">Plaza</p>
             <h3>El Mercado</h3>
-            <p>Compra y vende con otros jugadores. Cobras aunque no estés conectado. El barrio se queda el 10 % de cada venta, y te compra lo liso sin límite al día.</p>
+            <p>Compra y vende con otros jugadores. Cobras aunque no estés conectado. El pueblo se queda el 10 % de cada venta, y te compra lo liso sin límite al día.</p>
           </div>
         </article>
         <article class="carta">
           <img src="img/piedra.jpg" alt="Una piedra enorme cayendo del cielo en un bosque, con un aventurero y varios zombis alrededor">
           <div class="carta-cuerpo">
-            <p class="chip chip-cielo">Survival</p>
+            <p class="chip chip-cielo">Mapa de recursos</p>
             <h3>Las piedras malditas</h3>
-            <p>De vez en cuando cae una cerca de ti, al explorar. Al golpearla salen monstruos y, al romperla, el botín se reparte. El lunes a las 21:30 hay veinte minutos para todos.</p>
+            <p>De vez en cuando cae una cerca de ti, al explorar el mapa de recursos. Al golpearla salen monstruos y, al romperla, el botín se reparte. El lunes a las 21:30 hay veinte minutos para todos.</p>
           </div>
         </article>
         <article class="carta">
           <img src="img/dragon.jpg" alt="Un cazador con arco frente a un dragón de ojos violeta, entre columnas del End">
           <div class="carta-cuerpo">
-            <p class="chip chip-cielo">Survival</p>
+            <p class="chip chip-cielo">Mapa de recursos</p>
             <h3>El dragón</h3>
-            <p>El survival es un mundo aparte. Cuando cae el dragón, 48 horas después se borra y empieza otro. Se puede cazar solo o con quien sea: cada uno que le pega y sigue en el End cuando cae gana duros y tierra en el Reino del Dragón.</p>
+            <p>Está en el End del mapa de recursos. La noche del dragón es el sábado 16 de enero de 2027 a las 19:00, hora de Madrid. Se puede cazar solo o con quien sea: cada uno que le pega y sigue en el End cuando cae gana 1500 duros.</p>
           </div>
         </article>
         <article class="carta">
@@ -150,29 +161,25 @@
           <div class="carta-cuerpo">
             <p class="chip chip-oro">Sábado</p>
             <h3>La XO</h3>
-            <p>Cada <span data-campo="cita">sábado a las 21:30, hora de Madrid</span>. Sale una frase y tienes 15 segundos: a la X si es falsa, a la O si es verdadera. Quien aguanta hasta el final gana 8 duros.</p>
+            <p>Cada <span data-campo="cita">sábado a las 21:30, hora de Madrid</span>. Sale una frase y tienes 15 segundos: a la X si es falsa, a la O si es verdadera. Quien aguanta hasta el final gana 80 duros.</p>
           </div>
         </article>
       </div>
     </section>
 
     <section class="seccion" aria-labelledby="plaza">
-      <p class="kicker">El spawn</p>
+      <p class="kicker">El pueblo</p>
       <h2 class="titulo" id="plaza">La plaza: un aldeano para cada cosa</h2>
-      <p class="seccion-texto">Apareces aquí. Haz clic en un aldeano y te abre lo suyo.</p>
+      <p class="seccion-texto">Apareces aquí, en el centro del mundo. Haz clic en un aldeano y te abre lo suyo.</p>
       <div class="plaza">
         <img src="img/plaza-aldeanos.jpg" alt="Plaza redonda con un interrogante verde y oro en el centro y varios aldeanos alrededor, cada uno en su puesto">
         <ul class="aldeanos">
           <li><strong>Guía</strong> Te explica el servidor. Empieza por ella.</li>
           <li><strong>Pase de Batalla</strong> Ocho niveles con premio. También se regala.</li>
-          <li><strong>Monturas y mascotas</strong> El zorro y las tres monturas. Se compran y se regalan ahí.</li>
           <li><strong>Herrero</strong> Sube tus piezas de +0 a +9.</li>
-          <li><strong>Mercado</strong> Compra y venta entre jugadores. El barrio te compra lo liso, sin límite al día.</li>
+          <li><strong>Mercado</strong> Compra y venta entre jugadores. El pueblo te compra lo liso, sin límite al día.</li>
           <li><strong>Banco</strong> Te presta hasta 1000 duros, con interés.</li>
-          <li><strong>Eventos</strong> Sábado la XO, miércoles el bingo, lunes las piedras. La Torre, cien pisos, siempre abierta.</li>
           <li><strong>Gremio</strong> Crea el tuyo por 500 duros.</li>
-          <li><strong>Prestigio</strong> Para quien ha cazado al dragón. En el tercero, montas uno.</li>
-          <li><strong>Casino</strong> Apuestas de duros, en su salón. La casa tiene ventaja: a la larga se pierde.</li>
         </ul>
       </div>
     </section>
@@ -186,33 +193,31 @@
         <div class="cuenta cuenta-gana">
           <h3>Cómo se ganan</h3>
           <ul>
-            <li>Pase de Batalla <b>hasta 360</b></li>
-            <li>Ayudar a cazar al dragón <b>150</b></li>
-            <li>Invitar a un amigo <b>100</b></li>
-            <li>Votar en un listado <b>2</b>, una vez por mapa</li>
-            <li>Llenar la carta del bingo <b>12</b></li>
-            <li>Acertar una frase de la XO <b>1</b></li>
-            <li>Quedar el último en la XO <b>8</b></li>
-            <li>Coronar la Torre, en solitario <b>4190</b></li>
-            <li>Progresos del juego <b>1, 3 u 8</b></li>
-            <li>Cofre diario, la semana entera <b>136</b></li>
-            <li>Jornal del survival <b>10</b> al día</li>
-            <li>Vender en el Mercado <b>tú pones el precio</b>. El barrio te compra lo liso <b>sin límite</b> al día</li>
+            <li>Pase de Batalla <b>hasta 3600</b></li>
+            <li>Ayudar a cazar al dragón <b>1500</b></li>
+            <li>Invitar a un amigo <b>1000</b></li>
+            <li class="frase">Votar en un listado <b>20</b>, una vez por mapa de recursos</li>
+            <li>Llenar la carta del bingo <b>120</b></li>
+            <li>Acertar una frase de la XO <b>10</b></li>
+            <li>Quedar el último en la XO <b>80</b></li>
+            <li>Progresos del juego <b>10, 30 u 80</b></li>
+            <li>Cofre diario, la semana entera <b>1360</b></li>
+            <li class="frase">Jornal, por una tarea en el mapa de recursos <b>100</b> al día</li>
+            <li class="frase">Vender en el Mercado <b>tú pones el precio</b>. El pueblo te compra lo liso <b>sin límite</b> al día</li>
           </ul>
           <p class="nota">Lo del dragón es para cada uno que le pega y sigue en el End cuando cae, sin grupo ni mínimo de gente: /dragon te dice si cuentas. Para invitar, /invitar en Discord, sin estar en el juego, y pásale tu enlace. El cofre diario sale la primera vez que entras cada día; /diario lo abre otra vez.</p>
         </div>
         <div class="cuenta cuenta-gasta">
           <h3>En qué se gastan</h3>
           <ul>
-            <li>Tu primera parcela <b>25</b></li>
-            <li>Una bandera para volver a un sitio <b>40</b></li>
-            <li>Crear un gremio <b>50</b></li>
-            <li>Un intento en el Herrero <b>de 2 a 8</b></li>
+            <li>Más terreno <b>2</b> por bloque</li>
+            <li>Una bandera para volver a un sitio <b>400</b></li>
+            <li>Crear un gremio <b>500</b></li>
+            <li>Un intento en el Herrero <b>de 20 a 80</b></li>
             <li>Traer la tumba al inventario <b>de 80 a 480</b></li>
             <li>El Mercado <b>lo que pida el vendedor</b></li>
-            <li>Casino <b>de 10 a 50</b>. A la larga gana la casa</li>
           </ul>
-          <p class="nota">Cada parcela nueva cuesta más que la anterior. Puedes tener hasta seis.</p>
+          <p class="nota">Los primeros 256 bloques de terreno son de regalo. Un 32×32 sale por 1536 duros y un 64×64, por 7680. No hay tope de tamaño.</p>
         </div>
       </div>
     </section>
@@ -223,11 +228,11 @@
         <div class="franja-texto">
           <p class="kicker">El cartógrafo de la plaza</p>
           <h2 class="titulo" id="pase">El Pase de Batalla</h2>
-          <p>Ocho niveles que siguen el survival: la primera caza, pescar, una aldea, los diamantes, el Nether, el End… hasta el dragón. Cada nivel que cierras deja un premio, y lo reclamas con un clic en el aldeano.</p>
+          <p>Ocho niveles que siguen la temporada: la primera caza, pescar, una aldea, los diamantes, el Nether, el End… hasta el dragón. Cada nivel que cierras deja un premio, y lo reclamas con un clic en el aldeano.</p>
           <ul class="lista-corta">
             <li><strong>Camino gratis:</strong> duros y experiencia, para todo el mundo.</li>
             <li><strong>Camino de oro:</strong> un título y una estela por nivel. Viene con el <a href="tienda.html">pase VIP</a>.</li>
-            <li>Cuando se borra el survival, el camino empieza de nuevo. Reclama antes lo que tengas pendiente.</li>
+            <li>Cuando se renueva el mapa de recursos, el camino empieza de nuevo. Reclama antes lo que tengas pendiente.</li>
           </ul>
         </div>
       </div>
@@ -241,9 +246,8 @@
           <h2 class="titulo" id="amigos">Con amigos</h2>
           <ul class="lista-corta">
             <li><strong>Grupo, hasta 4.</strong> Para jugar juntos un rato. Clic derecho a alguien e Invitar al grupo. Si sales del juego, sales del grupo.</li>
-            <li><strong>Gremio, hasta 12.</strong> Es para siempre. Se crea en el aldeano Gremio por 500 duros. Si alguien de tu gremio ayuda a cazar al dragón, entráis todos al Reino del Dragón.</li>
+            <li><strong>Gremio, hasta 12.</strong> Es para siempre. Se crea en el aldeano Gremio por 500 duros.</li>
             <li><strong>Duelo.</strong> Clic derecho a alguien e Invitar a duelo. Los dos pelean con el mismo equipo de diamante y nadie pierde nada.</li>
-            <li><strong>Pelear fuera del duelo.</strong> Activa el Modo agresivo en Escape, botón Preguntones. Se puede a partir del tercer día.</li>
           </ul>
         </div>
       </div>
@@ -255,35 +259,35 @@
       <div class="preguntas dos">
         <details class="pregunta">
           <summary>¿Necesito cuenta de Minecraft?</summary>
-          <div><p>No. El servidor no la comprueba. Sí necesitas Discord y una contraseña que te inventas la primera vez que entras.</p></div>
+          <div><p>No. El servidor no la comprueba. Eliges un nombre y, la primera vez que entras, te inventas una contraseña para Preguntones.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Puedo jugar desde consola o móvil?</summary>
-          <div><p>Por ahora no. Consola, móvil y el Minecraft de la Microsoft Store son otra edición (Bedrock). Hace falta Java, en ordenador.</p></div>
+          <div><p>Con el Minecraft de consola, de móvil o de la Microsoft Store, no: son otra edición (Bedrock). Se entra desde el navegador de un ordenador, sin instalar nada, o con Minecraft Java.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Se borra lo que construyo?</summary>
-          <div><p>En el barrio, no: sigue ahí después de cada reinicio. El survival sí: se borra 48 horas después de que caiga el dragón y sale un mundo nuevo.</p></div>
+          <div><p>En el mundo, no: es uno solo y no se borra. En el mapa de recursos, sí: se renueva cada temporada. Tu terreno caduca a los 60 días sin entrar, salvo que hayas comprado 5000 bloques o más.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Puedo construir con un amigo?</summary>
-          <div><p>Sí. Dentro de tu parcela, escribe /parcela amigo y su nombre, con los dos conectados. Las puertas las abre cualquiera; los cofres y los hornos, solo tú y quien invites.</p></div>
+          <div><p>Sí. Dentro de tu terreno, escribe /terreno amigo y su nombre: ya puede construir ahí. /terreno quitar y su nombre se lo quita.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Cuándo se reinicia el servidor?</summary>
-          <div><p>Cada día a las 05:00, hora de Madrid, durante un momento. No se borra nada.</p></div>
+          <div><p>Cada día a las 06:00, hora de Madrid, durante un momento. No se borra nada.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Cómo me muevo de un sitio a otro?</summary>
-          <div><p>Pulsa Escape, el botón dorado Preguntones y luego Panel Preguntones (o escribe /menu). Desde ahí vas al spawn, a tu parcela, al survival o a tus banderas. El viaje tarda 5 segundos.</p></div>
+          <div><p>Pulsa Escape, el botón dorado Preguntones y luego Panel Preguntones (o escribe /menu). Desde ahí vas al pueblo, al mapa de recursos o a tus banderas. El viaje tarda 5 segundos.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Qué pasa si muero?</summary>
           <div><p>Tus cosas se quedan en una tumba con tu nombre que solo abres tú. Al reaparecer puedes volver al sitio gratis, o pagar de 80 a 480 duros para que la tumba entre en el inventario sin ir a buscarla.</p></div>
         </details>
         <details class="pregunta">
-          <summary>¿Cómo encuentro algo en mis cofres?</summary>
-          <div><p>Abre el inventario con la E y pulsa la lupa de la esquina de abajo, o escribe /buscar. Busca en lo que llevas encima y en los cofres de tus parcelas.</p></div>
+          <summary>¿Se ve igual en el navegador que con Java?</summary>
+          <div><p>No del todo. En el navegador no se ven los objetos del pack del servidor. Se juega, se construye y se marca terreno.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Puedo cambiar mi skin?</summary>
@@ -291,7 +295,7 @@
         </details>
         <details class="pregunta">
           <summary>¿Qué se paga con euros?</summary>
-          <div><p>El pase VIP, <span data-campo="precioVecino">4,99 €</span>, una vez: cambia cómo te ves. El zorro, 2,99 €, solo se ve. Las monturas, de 3,99 € a 7,99 €, se montan en cualquier mundo y cada una es más rápida; el prestigio da la misma. No hay duros, equipo ni ventaja en la XO. Está en la <a href="tienda.html">tienda</a>.</p></div>
+          <div><p>El pase VIP, <span data-campo="precioVecino">4,99 €</span>, una vez: cambia cómo te ves. El zorro, 2,99 €, solo se ve. Las monturas, de 3,99 € a 7,99 €, se montan en cualquier mundo y cada una es más rápida. No hay duros, equipo ni ventaja en la XO. Está en la <a href="tienda.html">tienda</a>.</p></div>
         </details>
       </div>
     </section>
@@ -299,7 +303,7 @@
     <section class="seccion" aria-labelledby="votar">
       <p class="kicker">Listados</p>
       <h2 class="titulo" id="votar">Votar</h2>
-      <p class="seccion-texto">Votar da <strong>20 duros</strong>, una vez en cada mapa del survival. En la página del voto escribe el nombre con el que entras: si no coincide, el premio no llega. Votar en más listas no suma otros 20 duros; sí sube el puesto. Invitar a un amigo da <strong>1000 duros</strong>, una vez: /invitar en Discord, sin estar en el juego, entra a Discord con tu enlace y luego a Minecraft.</p>
+      <p class="seccion-texto">Votar da <strong>20 duros</strong>, una vez en cada mapa de recursos. En la página del voto escribe el nombre con el que entras: si no coincide, el premio no llega. Votar en más listas no suma otros 20 duros; sí sube el puesto. Invitar a un amigo da <strong>1000 duros</strong>, una vez: /invitar en Discord, sin estar en el juego, entra a Discord con tu enlace y luego a Minecraft.</p>
       <ul class="votos-lista">
         <li class="voto">
           <h3>40servidoresMC</h3>
@@ -328,10 +332,11 @@
     </section>
 
     <section class="cierre" aria-labelledby="listo">
-      <p class="kicker">Multijugador</p>
+      <p class="kicker">Entrar</p>
       <h2 class="titulo" id="listo">Para conectarte</h2>
-      <p class="entradilla">Copia la dirección y pégala en Multijugador, en Añadir servidor.</p>
+      <p class="entradilla">Pulsa Jugar y entras desde el navegador. Con Minecraft Java, copia la dirección y pégala en Multijugador, en Añadir servidor.</p>
       <div class="portada-acciones">
+        <a class="boton boton-jugar" href="jugar.html">Jugar ahora en el navegador</a>
         <button class="ip-capsula" type="button" data-copiar-ip>
           <span class="ip-icono" aria-hidden="true"></span>
           <span data-campo="hostname">play.preguntones.es</span>
@@ -356,7 +361,7 @@
         <ul class="pie-enlaces">
           <li><a href="index.html" aria-current="page">Inicio</a></li>
           <li><a href="entrar.html">Cómo entrar</a></li>
-          <li><a href="plano.html">El plano</a></li>
+          <li><a href="plano.html">El mundo</a></li>
           <li><a href="normas.html">Normas</a></li>
           <li><a href="tienda.html">Tienda</a></li>
           <li><a href="aviso-legal.html">Aviso legal</a></li>

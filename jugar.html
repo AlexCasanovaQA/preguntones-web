@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jugar a Preguntones en el navegador</title>
+  <meta name="description" content="Entra en Preguntones desde el navegador, sin instalar nada. Eliges un nombre, pulsas Jugar y estás dentro.">
+  <meta name="theme-color" content="#07140e">
+  <link rel="icon" href="img/marca.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-juego">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <main id="contenido" class="lanzador" tabindex="-1">
+    <div class="lanzador-fondo" aria-hidden="true"></div>
+    <div class="lanzador-caja">
+      <a class="lanzador-marca" href="index.html" aria-label="Volver a la web de Preguntones"><img src="img/marca.svg" alt="" width="64" height="64"></a>
+      <h1 class="lanzador-titulo">Preguntones</h1>
+      <p class="lanzador-lema">Minecraft en el navegador. Sin instalar nada.</p>
+
+      <p class="lanzador-aviso" id="aun-no" hidden><strong>El servidor nuevo abre el sábado 26 de diciembre de 2026.</strong> Ese día se juega desde aquí. Hasta entonces, el aviso de apertura sale en <a href="https://discord.gg/ZjcnvSkqsQ" data-campo="discord" data-campo-modo="solo-href">Discord</a>.</p>
+
+      <form class="lanzador-entrada" id="entrada" novalidate hidden>
+        <label class="lanzador-etiqueta" for="nombre">Tu nombre en el juego</label>
+        <input class="lanzador-nombre" id="nombre" name="nombre" type="text" autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16" placeholder="De 3 a 16 letras, números o _" aria-describedby="nombre-ayuda nombre-error">
+        <p class="lanzador-ayuda" id="nombre-ayuda">Usa siempre el mismo: es tu cuenta en el servidor.</p>
+        <p class="lanzador-error" id="nombre-error" role="alert" hidden></p>
+        <button class="tecla tecla-principal" type="submit">Jugar</button>
+        <button class="tecla" type="button" id="vista">Distancia de visión: Normal</button>
+        <button class="tecla" type="button" id="completa">Pantalla completa: Sí</button>
+      </form>
+
+      <div class="lanzador-mas">
+        <a class="tecla tecla-media" href="entrar.html">Entrar con Minecraft Java</a>
+        <a class="tecla tecla-media" href="index.html">Volver a la web</a>
+      </div>
+
+      <p class="lanzador-nota" id="nota-registro" hidden>Al abrirse el juego, pulsa su botón de entrar: «Jugar» o «Connect». La primera vez, ya dentro, abre el chat (tecla <strong>T</strong>, o el botón del chat en el móvil) y escribe <strong>/register</strong> y una contraseña nueva, dos veces. Las demás veces, <strong>/login</strong> y esa contraseña. El panel del servidor se abre con <strong>/menu</strong>.</p>
+      <p class="lanzador-nota" id="nota-fuera" hidden>¿No carga dentro de la página? <a id="abrir-fuera" href="entrar.html" target="_blank" rel="noopener">Ábrelo en una pestaña aparte</a>.</p>
+      <noscript><p class="lanzador-aviso">Para jugar en el navegador hace falta JavaScript. También puedes <a href="entrar.html">entrar con Minecraft Java</a>.</p></noscript>
+      <p class="lanzador-legal"><span data-campo="nombre">Preguntones</span> no es un producto oficial de Minecraft y no está aprobado por Mojang ni por Microsoft. <a href="privacidad.html">Privacidad</a></p>
+    </div>
+  </main>
+
+  <div class="partida" id="partida" hidden>
+    <iframe class="marco-juego" id="marco-juego" title="Preguntones en el navegador" allow="fullscreen; gamepad; clipboard-read; clipboard-write; keyboard-lock; pointer-lock" allowfullscreen></iframe>
+    <div class="partida-barra">
+      <button type="button" id="salir">Salir</button>
+      <button type="button" id="completa-ya">Pantalla completa</button>
+    </div>
+  </div>
+
+  <script src="js/identidad.js"></script>
+  <script src="js/jugar.js?v=3"></script>
+</body>
+</html>

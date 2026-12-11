@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>El plano del barrio · Preguntones</title>
-  <meta name="description" content="Plano del barrio de Preguntones: parcelas libres, reservadas o en venta, los edificios de la plaza y las casas de quien ha pedido salir.">
+  <title>El mundo · Preguntones</title>
+  <meta name="description" content="El mundo de Preguntones: uno solo, que no se borra, con el pueblo en el centro. No hay parcelas: cada persona marca su terreno donde quiera con la pala de oro.">
   <meta name="theme-color" content="#07140e">
   <link rel="icon" href="img/marca.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,66 +20,67 @@
       <button class="menu-abrir" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="cuando-cerrado">Menú</span><span class="cuando-abierto">Cerrar</span></button>
       <nav class="menu" id="menu-principal" aria-label="Principal">
         <a href="index.html">Inicio</a>
+        <a href="jugar.html">Jugar</a>
         <a href="entrar.html">Cómo entrar</a>
-        <a href="plano.html" aria-current="page">El plano</a>
+        <a href="plano.html" aria-current="page">El mundo</a>
         <a href="normas.html">Normas</a>
         <a href="tienda.html">Tienda</a>
         <a href="https://discord.gg/ZjcnvSkqsQ" data-campo="discord" data-campo-modo="solo-href">Discord</a>
       </nav>
     </div>
   </header>
-  <main id="contenido" class="envoltorio" tabindex="-1">
-    <p class="kicker">El barrio</p>
-    <h1>El plano del barrio</h1>
-    <p class="entradilla">Aquí se ve qué parcela está libre, reservada o en venta, y los edificios de la plaza. Una casa sale con nombre solo si esa persona lo ha pedido en el juego.</p>
-    <p class="seccion-texto">No hace falta un mod. No es una foto del terreno: es la cuadrícula. El norte queda arriba. En el juego, <strong>/parcela plano</strong> enseña tu nombre y el título, y el mismo comando lo quita.</p>
+  <main id="contenido" class="envoltorio medio" tabindex="-1">
+    <p class="kicker">Un solo mundo</p>
+    <h1>El mundo</h1>
+    <p class="entradilla">No hay parcelas. Hay un mundo, y no se borra: en el centro, el pueblo; alrededor, el mundo natural. Cada persona marca su terreno donde quiera.</p>
 
-    <div class="plano-herramientas">
-      <form class="plano-buscar" role="search">
-        <label for="plano-q">Buscar una casa o un edificio</label>
-        <input id="plano-q" type="search" maxlength="32" autocomplete="off" placeholder="Un nombre o un título">
-      </form>
-      <div class="plano-filtros" role="group" aria-label="Filtrar parcelas">
-        <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
-        <button type="button" data-filtro="libre" aria-pressed="false">Libres</button>
-        <button type="button" data-filtro="reservada" aria-pressed="false">Reservadas</button>
-        <button type="button" data-filtro="venta" aria-pressed="false">En venta</button>
-        <button type="button" data-filtro="casa" aria-pressed="false">Casas</button>
-        <button type="button" data-filtro="ocupada" aria-pressed="false">Ocupadas</button>
-      </div>
-    </div>
-
-    <div class="plano-caja">
-      <div class="plano-lienzo">
-        <div class="plano-zoom">
-          <button type="button" id="plano-acercar">Acercar</button>
-          <button type="button" id="plano-alejar">Alejar</button>
-          <button type="button" id="plano-todo">El barrio entero</button>
-        </div>
-        <svg id="plano-mapa" class="plano-mapa" role="img" aria-label="Plano del barrio. El norte queda arriba."></svg>
-        <p class="plano-cuando" id="plano-cuando"></p>
-      </div>
-      <aside class="plano-lado" aria-label="Detalle del plano">
-        <p class="plano-cuentas" id="plano-cuentas"></p>
-        <div id="plano-ficha" class="plano-ficha" aria-live="polite">
-          <p>Pulsa una casilla, una casa o un edificio.</p>
-        </div>
-        <h2>Resultados</h2>
-        <ul id="plano-resultados" class="plano-lista"></ul>
-        <h2 id="plano-edificios-titulo">Edificios</h2>
-        <ul id="plano-edificios" class="plano-lista"></ul>
-        <h2 id="plano-leyenda-titulo">Colores</h2>
-        <ul class="plano-leyenda">
-          <li><span class="muestra libre"></span> Libre. En el juego la compra la pala de oro.</li>
-          <li><span class="muestra reservada"></span> Reservada, sin el nombre de quien la apartó.</li>
-          <li><span class="muestra venta"></span> En venta, con el precio.</li>
-          <li><span class="muestra casa"></span> Casa de quien ha pedido salir, con su nombre.</li>
-          <li><span class="muestra ocupada"></span> Con dueño, sin nombre.</li>
-          <li><span class="muestra edificio"></span> Edificio de la plaza.</li>
+    <div class="pila">
+      <article class="hoja">
+        <h2>Cómo se marca un terreno</h2>
+        <ul>
+          <li>La primera vez que entras recibes una <strong>pala de oro</strong> y <strong>256 bloques</strong> de regalo: un 16×16.</li>
+          <li>Sal del pueblo. A partir de <strong>120 bloques</strong> del centro, clic derecho con la pala en una esquina y en la contraria.</li>
+          <li>Ese suelo es tuyo, de la roca al cielo. Nadie más rompe, pone ni abre nada dentro.</li>
+          <li><strong>/terreno amigo</strong> y un nombre deja construir a esa persona en el terreno que pisas. <strong>/terreno quitar</strong> y su nombre se lo quita.</li>
+          <li>Si no llevas pala, <strong>/terreno pala</strong> te da otra, una cada 30 minutos.</li>
         </ul>
-      </aside>
+      </article>
+
+      <article class="hoja">
+        <h2>Más terreno, con duros</h2>
+        <ul>
+          <li>Cada bloque de más cuesta <strong>2 duros</strong>. No hay tope de tamaño.</li>
+          <li>Un 32×32 sale por <strong>1536 duros</strong>, con el regalo descontado. Un 64×64, por <strong>7680</strong>.</li>
+          <li><strong>/terreno</strong> dice tus bloques libres, los que tienes en uso y para cuántos te llegan los duros.</li>
+          <li><strong>/terreno comprar 32x32</strong> compra los que faltan para ese tamaño. Primero enseña el precio; se paga con <strong>/terreno si</strong>.</li>
+          <li>Los bloques no se devuelven por duros. Si sueltas un terreno con <strong>/terreno dejar</strong>, vuelven a ti y los usas en otro sitio.</li>
+        </ul>
+      </article>
+
+      <article class="hoja">
+        <h2>Lo que caduca y lo que no</h2>
+        <ul>
+          <li>Un terreno caduca a los <strong>60 días</strong> sin que entres, salvo que hayas comprado <strong>5000 bloques</strong> o más.</li>
+          <li>Los bloques no caducan: al volver los sigues teniendo.</li>
+          <li>El pueblo no se marca: es de todos.</li>
+        </ul>
+      </article>
+
+      <article class="hoja">
+        <h2>El mapa de recursos</h2>
+        <ul>
+          <li>El mundo va en pacífico: no salen monstruos.</li>
+          <li>Los monstruos, el Nether, el End y el dragón están en el mapa de recursos. Ahí no se marca terreno.</li>
+          <li>Se renueva cada temporada, unas nueve semanas. Lo construido en el mundo no se pierde; lo del mapa de recursos, sí.</li>
+          <li>Temporada 1: del 26 de diciembre de 2026 al 6 de marzo de 2027. La noche del dragón es el sábado 16 de enero de 2027 a las 19:00, hora de Madrid.</li>
+        </ul>
+      </article>
+
+      <article class="hoja">
+        <h2>El mapa en vivo</h2>
+        <p>El mapa del mundo en vivo está pendiente: todavía no hay ninguno en esta web. Dentro del juego, <strong>/terreno lista</strong> dice dónde están tus terrenos.</p>
+      </article>
     </div>
-    <noscript><p>El plano se dibuja en el navegador. Sin eso, en el juego la barra dice si la parcela está libre, reservada o en venta.</p></noscript>
   </main>
   <footer class="pie">
     <div class="envoltorio">
@@ -89,7 +90,7 @@
         <ul class="pie-enlaces">
           <li><a href="index.html">Inicio</a></li>
           <li><a href="entrar.html">Cómo entrar</a></li>
-          <li><a href="plano.html" aria-current="page">El plano</a></li>
+          <li><a href="plano.html" aria-current="page">El mundo</a></li>
           <li><a href="normas.html">Normas</a></li>
           <li><a href="tienda.html">Tienda</a></li>
           <li><a href="aviso-legal.html">Aviso legal</a></li>
@@ -103,6 +104,5 @@
   </footer>
   <script src="js/identidad.js"></script>
   <script src="js/sitio.js"></script>
-  <script src="js/plano.js"></script>
 </body>
 </html>
