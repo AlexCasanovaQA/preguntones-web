@@ -1488,6 +1488,10 @@ ul.etiquetas {
     grid-template-columns: repeat(4, 1fr);
   }
 
+  .pasos-foto.tres {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .pasos-foto:not(.grande) > li {
     grid-template-columns: 1fr;
     align-content: start;
@@ -1997,20 +2001,33 @@ ul.etiquetas {
 }
 
 /* Dos botones pequeños arriba, casi invisibles hasta que se acerca el ratón. */
+/* A la derecha: en el centro, arriba, van las barras del servidor (la cuenta de la XO, la del dragón). */
 .partida-barra {
   position: absolute;
   top: 0;
-  left: 50%;
+  right: max(4px, env(safe-area-inset-right));
   display: flex;
   gap: 2px;
   opacity: 0.28;
-  transform: translateX(-50%);
   transition: opacity 0.15s;
 }
 
 .partida-barra:hover,
 .partida-barra:focus-within {
   opacity: 1;
+}
+
+/* Con el dedo no hay nada que acercar: se tiene que leer. */
+@media (pointer: coarse) {
+  .partida-barra {
+    opacity: 0.6;
+  }
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  .partida-barra #completa-ya {
+    display: none;
+  }
 }
 
 .partida-barra button {

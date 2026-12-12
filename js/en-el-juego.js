@@ -4,30 +4,9 @@
 const CANAL = 'preguntones:menu';
 const VENTANA = 'preguntones-menu';
 
-// Los letreros del cliente que se ven jugando. Lo que no está aquí sale como lo trae él.
-const LETREROS = {
-  'Click to capture mouse': 'Pulsa para jugar',
-  'Connecting to server': 'Entrando en Preguntones',
-  'Logging in': 'Entrando',
-  'Loading world': 'Cargando el pueblo',
-  'Downloading Minecraft data': 'Bajando el juego',
-  'Back': 'Volver',
-  'Cancel': 'Cancelar',
-  'Settings': 'Ajustes',
-  'Save': 'Guardar',
-  'Reload': 'Recargar',
-};
-
 export default function () {
-  const antes = window.translateText;
-  window.translateText = (texto) => LETREROS[texto] ?? (antes ? antes(texto) : undefined);
   window.customEvents.on('mineflayerBotCreated', () => {
     const bot = window.bot;
-    for (const paquete of ['window_items', 'set_slot', 'set_player_inventory', 'set_cursor_item']) {
-      bot._client.prependListener(paquete, (datos) => {
-        for (const objeto of [...(datos.items || []), datos.item, datos.contents, datos.carriedItem]) describir(objeto, bot);
-      });
-    }
     bot.once('login', () => {
       const pantalla = new Pantalla((mensaje) => bot._client.writeChannel(CANAL, JSON.stringify(mensaje)));
       bot._client.registerChannel(CANAL, ['pstring', { countType: 'varint' }], true);
@@ -37,9 +16,127 @@ export default function () {
         if (mensaje.op === 'menu') pantalla.abrir(mensaje);
         else if (mensaje.op === 'fuera') pantalla.quitar();
       });
-      bot.once('end', () => pantalla.quitar());
+      const quitarBoton = botonDelPanel(bot);
+      sinCaida(bot);
+      enOrden(bot);
+      bot.once('end', () => { pantalla.quitar(); quitarBoton(); });
     });
   });
+}
+
+// El cliente calcula por su cuenta cómo cae y se mueve todo, y lo que no sabe calcular lo estropea: hundía en el suelo a
+// PEPE, a Doch y las monturas, hundía las barcas vacías y arrastraba a los aldeanos quietos. En Minecraft eso lo dice el
+// servidor; el juego solo calcula lo que cae o vuela suelto.
+const SUELTO = /^(item|experience_orb|falling_block|tnt|snowball|egg|ender_pearl|arrow|spectral_arrow|trident|potion|splash_potion|lingering_potion|experience_bottle|fishing_bobber|firework_rocket|llama_spit)$/;
+const SIN_GRAVEDAD = 5;
+function sinCaida(bot) {
+  const { contexts: calculadas } = bot.entityPhysics || {};
+  if (!calculadas) return;
+  const suelta = (entidad) => entidad && SUELTO.test(entidad.name) && entidad.metadata?.[SIN_GRAVEDAD] !== true;
+  const apuntar = calculadas.set.bind(calculadas);
+  calculadas.set = (id, caso) => (suelta(bot.entities[id]) ? apuntar(id, caso) : calculadas);
+  bot.on('entityUpdate', (entidad) => { if (!suelta(entidad)) calculadas.delete(entidad.id); });
+  for (const id of [...calculadas.keys()]) if (!suelta(bot.entities[id])) calculadas.delete(id);
+}
+
+// En Minecraft, lo que se hace (golpear, usar, picar, soltar) sale al empezar el pulso, pegado a dónde se está. El cliente
+// lo manda en cuanto se pulsa, a destiempo, y el antitrampas avisaba a quien solo hacía clic. Aquí espera a su pulso, que
+// son como mucho 50 milisegundos.
+const DE_HACER = /^(use_entity|attack|arm_animation|block_dig|block_place|use_item|held_item_slot|entity_action|abilities|pick_item|spectate)$/;
+const SIN_PULSO = 120;
+function enOrden(bot) {
+  const conexion = bot._client;
+  const escribir = conexion.write.bind(conexion);
+  const giro = seguirElGiro();
+  const luego = [];
+  // Todo lo de un pulso, hasta que acaba: lo que se usa tiene que llevar el mismo giro que el pulso en el que sale.
+  let tanda = null;
+  let aTiempo = false;
+  let reloj = null;
+  const mandar = (nombre, datos) => { if (tanda) tanda.push([nombre, datos]); else escribir(nombre, giro.deUso(nombre, datos)); };
+  const soltar = () => {
+    clearTimeout(reloj);
+    reloj = null;
+    for (const uno of luego.splice(0)) mandar(...uno);
+  };
+  const despachar = () => {
+    const entera = tanda || [];
+    tanda = null;
+    for (const [nombre, datos] of entera) escribir(nombre, giro.deUso(nombre, datos));
+  };
+  bot.on('physicsTickBegin', () => {
+    if (!tanda) {
+      tanda = [];
+      queueMicrotask(despachar);
+    }
+    aTiempo = true;
+    soltar();
+  });
+  bot.once('end', () => clearTimeout(reloj));
+  conexion.write = (nombre, datos) => {
+    if (!aTiempo && DE_HACER.test(nombre)) {
+      luego.push([nombre, datos]);
+      // En la cama o mientras carga no hay pulso: entonces sale igual.
+      reloj ??= setTimeout(soltar, SIN_PULSO);
+      return;
+    }
+    if (/^(position|position_look|look|flying)$/.test(nombre)) aTiempo = false;
+    mandar(nombre, giro.deMirar(nombre, datos));
+    if (nombre === 'tick_end') aTiempo = false;
+  };
+}
+
+// En Minecraft el giro no da saltos: pasada la media vuelta sigue en 181 y no vuelve a -179. El cliente sí saltaba, y para el
+// antitrampas eso es una cabeza que da la vuelta entera de golpe.
+function seguirElGiro() {
+  let vueltas = 0;
+  let antes = null;
+  let dicho = null;
+  let devuelto = false;
+  return {
+    deMirar(nombre, datos) {
+      if (nombre === 'teleport_confirm') devuelto = true;
+      if (!/^(position_look|look)$/.test(nombre)) return datos;
+      // Al cambiar de sitio se contesta con el giro que ha dicho el servidor, tal cual, y se cuenta desde ahí.
+      if (devuelto || antes === null) vueltas = 0;
+      else if (Math.abs(datos.yaw - antes) > 180) vueltas += datos.yaw < antes ? 1 : -1;
+      devuelto = false;
+      antes = datos.yaw;
+      dicho = { x: datos.yaw + 360 * vueltas, y: datos.pitch };
+      return { ...datos, yaw: dicho.x };
+    },
+    deUso: (nombre, datos) => (nombre === 'use_item' && dicho ? { ...datos, rotation: { ...dicho } } : datos),
+  };
+}
+
+// El panel se abre con la tecla N o con su botón. En el juego de siempre lo abre el menú de pausa, que aquí no lo lleva.
+function botonDelPanel(bot) {
+  const libre = () => !window.activeModalStack.length;
+  const abrir = () => { if (libre()) bot.chat('/menu'); };
+  const tecla = (evento) => {
+    if (evento.code !== 'KeyN' || evento.repeat || evento.ctrlKey || evento.altKey || evento.metaKey || !libre()) return;
+    evento.preventDefault();
+    abrir();
+  };
+  const boton = crear('button', 'pgt-panel', 'Menú');
+  boton.type = 'button';
+  boton.append(crear('span', 'pgt-tecla', 'N'));
+  for (const tipo of ['mousedown', 'mouseup', 'touchstart', 'pointerdown', 'pointerup']) {
+    boton.addEventListener(tipo, (evento) => evento.stopPropagation(), { passive: true });
+  }
+  // Con el dedo, el cliente se queda el toque y el «click» no llega: se abre al levantar el dedo.
+  boton.addEventListener('touchend', (evento) => { evento.stopPropagation(); evento.preventDefault(); abrir(); });
+  boton.addEventListener('click', (evento) => { evento.stopPropagation(); abrir(); });
+  const ver = () => { boton.hidden = !libre(); };
+  const dejarDeVer = window.mcraft.valtio.subscribe(window.activeModalStack, ver);
+  ver();
+  document.body.append(boton);
+  window.addEventListener('keydown', tecla, true);
+  return () => {
+    window.removeEventListener('keydown', tecla, true);
+    dejarDeVer();
+    boton.remove();
+  };
 }
 
 function crear(etiqueta, clase, texto) {
@@ -60,7 +157,7 @@ function claro(color) {
 // Texto con colores: [texto, color, negrita]. Siempre como texto: lo que escribe otra persona no puede traer código.
 function pintar(nodo, trozos) {
   for (const [texto, color, negrita] of trozos || []) {
-    const trozo = crear('span', '', texto);
+    const trozo = crear('span', '', enCastellano(texto));
     if (/^#[0-9A-F]{6}$/.test(color)) trozo.style.color = claro(color);
     if (negrita) trozo.style.fontWeight = 'bold';
     nodo.append(trozo);
@@ -104,7 +201,10 @@ class Pantalla {
     this.fondo.hidden = false;
     if (!this.puesta()) window.showModal({ reactType: VENTANA });
     this.centro.scrollTop = bajado;
-    if (!mismo) this.hojaAbierta.focus({ preventScroll: true });
+    if (mismo) return;
+    // Con teclado se escribe sin pulsar nada; en el móvil abriría el teclado encima de lo que se lee.
+    const primero = window.matchMedia('(pointer: fine)').matches && this.fondo.querySelector('input[type=text], input[type=password]');
+    (primero || this.hojaAbierta).focus({ preventScroll: true });
   }
 
   // Lo quita el servidor, o se ha ido la conexión.
@@ -208,14 +308,19 @@ class Pantalla {
     poner(campo.v);
     if (campo.t === 'letra') {
       const letra = crear('input');
-      letra.type = 'text';
+      const secreto = /contrase|password|clave/i.test(campo.k + llano(campo.x));
+      letra.type = secreto ? 'password' : 'text';
+      if (secreto) letra.name = 'password';
       letra.maxLength = campo.max;
       letra.value = campo.v;
-      letra.autocomplete = 'off';
+      letra.autocomplete = secreto ? 'current-password' : 'off';
       letra.addEventListener('input', () => poner(letra.value));
       letra.addEventListener('keydown', (evento) => {
         if (evento.key !== 'Enter') return;
         evento.preventDefault();
+        const campos = [...this.fondo.querySelectorAll('input[type=text], input[type=password]')];
+        const otro = campos[campos.indexOf(letra) + 1];
+        if (otro) { otro.focus(); return; }
         if (this.menu.si) this.pulsar('si');
         else if (this.menu.botones.length) this.pulsar(0);
       });
@@ -262,33 +367,14 @@ class Pantalla {
 }
 
 function llano(trozos) {
-  return (trozos || []).map((trozo) => trozo[0]).join('');
+  return (trozos || []).map((trozo) => enCastellano(trozo[0])).join('');
+}
+
+// El nombre de un objeto llega como su clave («item.minecraft.apple»): lo dice cada cliente en su idioma.
+function enCastellano(texto) {
+  return window.loadedData?.language?.[texto] ?? texto;
 }
 
 function largo(trozos) {
   return llano(trozos).trim().length;
-}
-
-// El cliente pinta la descripción de un objeto tal como le llega, en clave. Se pasa al nombre, una línea debajo de otra.
-const CLAVES = { black: '0', dark_blue: '1', dark_green: '2', dark_aqua: '3', dark_red: '4', dark_purple: '5', gold: '6', gray: '7', dark_gray: '8', blue: '9', green: 'a', aqua: 'b', red: 'c', light_purple: 'd', yellow: 'e', white: 'f' };
-
-function enClave(nodo, heredado) {
-  if (nodo === null || nodo === undefined) return '';
-  if (typeof nodo !== 'object') return heredado + nodo;
-  if (Array.isArray(nodo)) return nodo.map((parte) => enClave(parte, heredado)).join('');
-  if ('type' in nodo && 'value' in nodo) return enClave(nodo.value, heredado);
-  const color = nodo.color?.value ?? nodo.color;
-  const clave = CLAVES[color] ? `§${CLAVES[color]}` : heredado;
-  return enClave(nodo.text ?? nodo[''], clave) + enClave(nodo.extra, clave);
-}
-
-function describir(objeto, bot) {
-  const partes = objeto?.components;
-  const descripcion = partes?.find((parte) => parte.type === 'lore');
-  if (!descripcion) return;
-  const nombre = partes.find((parte) => parte.type === 'custom_name') ?? partes.find((parte) => parte.type === 'item_name');
-  const titulo = nombre ? enClave(nombre.data, '§f') : bot.registry.items[objeto.itemId]?.displayName ?? '';
-  const lineas = [].concat(descripcion.data).map((linea) => enClave(linea, '§7'));
-  objeto.components = partes.filter((parte) => parte !== descripcion && parte.type !== 'custom_name');
-  objeto.components.push({ type: 'custom_name', data: [titulo, ...lineas].join('\n') });
 }
