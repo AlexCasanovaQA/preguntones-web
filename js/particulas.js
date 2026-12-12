@@ -631,6 +631,20 @@ const BLOQUES = {
     }
   },
 };
+// Y lo que suena de ellos: el chisporroteo del fuego, el zumbido del portal, el agua que corre.
+const centro = (motor, x, y, z) => motor.bot.entity.position.clone().set(x + 0.5, y + 0.5, z + 0.5);
+const RUIDOS = {
+  fire: () => (entero(24) ? null : ['block.fire.ambient', 1 + azar(), azar() * 0.7 + 0.5]),
+  campfire: ({ lit }) => (!lit || entero(10) ? null : ['block.campfire.crackle', 0.5 + azar(), azar() * 0.7 + 0.6]),
+  furnace: ({ lit }) => (!lit || azar() > 0.1 ? null : ['block.furnace.fire_crackle', 1, 1]),
+  blast_furnace: ({ lit }) => (!lit || azar() > 0.1 ? null : ['block.blastfurnace.fire_crackle', 1, 1]),
+  smoker: ({ lit }) => (!lit || azar() > 0.1 ? null : ['block.smoker.smoke', 1, 1]),
+  candle: ({ lit }) => (!lit || azar() > 0.05 ? null : ['block.candle.ambient', 1 + azar(), azar() * 0.7 + 0.5]),
+  nether_portal: () => (entero(100) ? null : ['block.portal.ambient', 0.5, azar() * 0.4 + 0.8]),
+  lava: () => (entero(100) ? (entero(200) ? null : ['block.lava.ambient', 0.2 + azar() * 0.2, 0.9 + azar() * 0.15]) : ['block.lava.pop', 0.2 + azar() * 0.2, 0.9 + azar() * 0.15]),
+  water: ({ level }) => (Number(level) === 0 || Number(level) >= 8 || entero(64) ? null : ['block.water.ambient', azar() * 0.25 + 0.75, azar() + 0.5]),
+};
+const RUIDO = (nombre) => RUIDOS[nombre] ?? (/_candle$/.test(nombre) ? RUIDOS.candle : nombre === 'soul_campfire' ? RUIDOS.campfire : nombre === 'soul_fire' ? RUIDOS.fire : null);
 const CUAL = (nombre) => BLOQUES[nombre] ?? (/_candle$/.test(nombre) ? BLOQUES.candle : nombre === 'soul_campfire' ? BLOQUES.campfire : nombre === 'soul_fire' ? BLOQUES.fire : null);
 
 Motor.prototype.nombre = function (x, y, z) {
@@ -647,8 +661,16 @@ function ambiente(bot, motor) {
       const [x, y, z] = [px, py, pz].map((n) => Math.floor(n) + entero(lado) - entero(lado));
       const estado = bot.world.getBlockStateId(sitio.set(x, y, z));
       if (!estado) continue;
-      if (!motor.echan.has(estado)) motor.echan.set(estado, CUAL(bot.registry.blocksByStateId[estado]?.name));
-      motor.echan.get(estado)?.(motor, x, y, z, bot.blockAt(sitio)?.getProperties?.() ?? {});
+      if (!motor.echan.has(estado)) {
+        const nombre = bot.registry.blocksByStateId[estado]?.name;
+        motor.echan.set(estado, [CUAL(nombre), RUIDO(nombre)]);
+      }
+      const [echa, suena] = motor.echan.get(estado);
+      if (!echa && !suena) continue;
+      const props = bot.blockAt(sitio)?.getProperties?.() ?? {};
+      echa?.(motor, x, y, z, props);
+      const ruido = suena?.(props);
+      if (ruido) window.pgtSonar?.(ruido[0], centro(motor, x, y, z), ruido[1], ruido[2]);
     }
   }
   // Las hogueras echan humo siempre, no cuando toca mirarlas.

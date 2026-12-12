@@ -42,7 +42,7 @@ const JUGAR = {
     codigo: 'js/en-el-juego.js?v=2',
     estilo: 'css/en-el-juego.css?v=2',
     oficial: 'js/oficial.js?v=1',
-    castellano: 'js/castellano.js?v=1',
+    castellano: 'js/castellano.js?v=2',
     aldeanos: 'js/aldeanos.js?v=1',
     rendimiento: 'js/rendimiento.js?v=1',
     conducir: 'js/conducir.js?v=1',
@@ -54,9 +54,11 @@ const JUGAR = {
     pesca: 'js/pesca.js?v=1',
     cielos: 'js/cielos.js?v=1',
     criaturas: 'js/criaturas.js?v=1',
-    particulas: 'js/particulas.js?v=1',
+    particulas: 'js/particulas.js?v=2',
     frontera: 'js/frontera.js?v=1',
     clima: 'js/clima.js?v=1',
+    sonidos: 'js/sonidos.js?v=1',
+    nombres: 'js/sonidos.json?v=1',
     figuras: 'js/figuras.js?v=1',
     modelos: 'js/figuras.json?v=1',
   },
@@ -133,12 +135,15 @@ const JUGAR = {
   const figuras = Promise.all([leer(JUGAR.dentro.figuras), leer(JUGAR.dentro.modelos)])
     .then(([codigo, modelos]) => ({ name: 'preguntones-figuras', version: '1', scriptMainUnstable: 'const FIGURAS = ' + modelos + ';\n' + codigo }));
 
+  const sonidos = Promise.all([leer(JUGAR.dentro.sonidos), leer(JUGAR.dentro.nombres)])
+    .then(([codigo, nombres]) => ({ name: 'preguntones-sonidos', version: '1', scriptMainUnstable: 'const SONIDOS = ' + nombres + ';\n' + codigo }));
+
   const suelto = (nombre) => leer(JUGAR.dentro[nombre])
     .then((codigo) => ({ name: 'preguntones-' + nombre, version: '1', scriptMainUnstable: codigo }));
   const rendimiento = leer(JUGAR.dentro.rendimiento)
     .then((codigo) => ({ name: 'preguntones-rendimiento', version: '1', scriptMainUnstable: 'const VISTA = ' + JSON.stringify({ inicio }) + ';\n' + codigo }));
   // Si falla una parte, las otras entran igual: sin menús propios hay cofres, y sin figuras se juega.
-  const dentro = Promise.allSettled([suelto('oficial'), suelto('castellano'), menus, suelto('conducir'), suelto('punteria'), suelto('objetos'), suelto('capas'), suelto('estandartes'), suelto('arreglos'), suelto('pesca'), suelto('cielos'), suelto('criaturas'), suelto('particulas'), suelto('frontera'), suelto('clima'), figuras, suelto('aldeanos'), rendimiento])
+  const dentro = Promise.allSettled([suelto('oficial'), suelto('castellano'), menus, suelto('conducir'), suelto('punteria'), suelto('objetos'), suelto('capas'), suelto('estandartes'), suelto('arreglos'), suelto('pesca'), suelto('cielos'), suelto('criaturas'), suelto('particulas'), suelto('frontera'), suelto('clima'), sonidos, figuras, suelto('aldeanos'), rendimiento])
     .then((partes) => partes.filter((parte) => parte.status === 'fulfilled').map((parte) => parte.value));
   window.addEventListener('message', (evento) => {
     if (evento.origin !== origenCliente || evento.source !== marco.contentWindow) return;

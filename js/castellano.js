@@ -16,6 +16,7 @@ const LETREROS = {
   'Disconnect': 'Salir',
   'Disconnected': 'Fuera de la partida',
   'Reconnect': 'Volver a entrar',
+  'The Minecraft server kicked you. Kick reason:': 'El servidor dice:',
   'You Died!': '¡Has muerto!',
   'Respawn': 'Reaparecer',
   'Leave Bed': 'Levantarse',
@@ -184,6 +185,17 @@ const CON_NUMERO = [
   [/^Enchantment Cost: (\d+)$/, 'Coste: $1 niveles'],
   // Al cambiar de mundo cuenta de más.
   [/^\d{3,}% \(\d+ \/ \d+\)$/, 'Casi está'],
+  // Al quedarse fuera. Si lo ha echado el servidor, basta con lo que dice el servidor.
+  [/^The Minecraft server kicked you\. Kick reason: ([\s\S]+)$/, '$1'],
+  [/^You have been disconnected from the server\. End reason:[\s\S]*$/, 'Se ha cortado la conexión. Espera medio minuto y vuelve a entrar.'],
+  [/^Last (Server Packet|status): .*$/, '\u00a0'],
+];
+
+// Lo que el cliente cuenta para quien lo programa. Se quita entero, con su botón, su aviso o su línea de chat.
+const SOBRA = [
+  [/^Click here to auto-fill \w+$/, '.chat-message'],
+  [/^No exact sound ID mappings for this version$/, '.notification-container > *'],
+  [/^(Inspect Last \d+ Packets|Download Packets Replay .*)$/, 'button'],
 ];
 
 export default function () {
@@ -231,6 +243,12 @@ function traducirPantallas() {
   const cambiar = (texto) => {
     const limpio = texto.nodeValue.trim();
     if (!limpio) return;
+    const sobra = SOBRA.find(([forma]) => forma.test(limpio));
+    const caja = sobra && texto.parentElement?.closest(sobra[1]);
+    if (caja) { caja.dataset.pgtSobra = ''; caja.style.display = 'none'; return; }
+    // La caja se aprovecha para lo siguiente que haya que decir.
+    const tapada = texto.parentElement?.closest('[data-pgt-sobra]');
+    if (tapada) { delete tapada.dataset.pgtSobra; tapada.style.display = ''; }
     const conNumero = CON_NUMERO.find(([forma]) => forma.test(limpio));
     const nuestro = Object.hasOwn(LETREROS, limpio) ? LETREROS[limpio] : conNumero ? limpio.replace(...conNumero) : null;
     if (nuestro && !texto.parentElement?.closest('[class*=chat], [class*=scoreboard], input, textarea')) {
