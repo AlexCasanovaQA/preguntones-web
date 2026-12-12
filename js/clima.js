@@ -163,7 +163,7 @@ class Clima {
     const ojo = motor.cameraWorldPos;
     const base = { x: Math.floor(ojo.x), y: Math.floor(ojo.y), z: Math.floor(ojo.z) };
     const tiempo = performance.now() / PULSO;
-    const dia = 0.3 + 0.7 * (motor.chunkMeshManager?.pgtDia ?? 1);
+    const luz = window.pgtLuz?.alumbra(0, 1) ?? [1, 1, 1];
     for (const { que, cortina } of this.cortinas) {
       cortina.visible = fuerza > 0;
       if (!cortina.visible) continue;
@@ -197,7 +197,7 @@ class Clima {
             const cual = 4 * van + i;
             position.setXYZ(cual, dx + 0.5 + signo * ancho[0], y - base.y, dz + 0.5 + signo * ancho[1]);
             uv.setXY(cual, u + lado, 1 - (v * 0.25 + corre));
-            color.setXYZW(cual, dia, dia, dia, alfa);
+            color.setXYZW(cual, ...luz, alfa);
           }
           van += 1;
         }

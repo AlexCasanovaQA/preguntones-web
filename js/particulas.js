@@ -287,7 +287,7 @@ class Motor {
     if (dibujos === null && !migas) return null;
     nueva.dibujos = migas ? [migas] : uno ? [dibujos[entero(dibujos.length)]] : dibujos;
     if (!migas) for (const cual of dibujos) this.lamina.pedir(cual);
-    nueva.luz = nueva.brilla ? 1 : this.luz(p);
+    nueva.luz = nueva.brilla ? [1, 1, 1] : this.luz(p);
     this.vivas.push(nueva);
     return nueva;
   }
@@ -313,17 +313,7 @@ class Motor {
     turno();
   }
 
-  luz([x, y, z]) {
-    try {
-      const sitio = this.bot.entity.position.clone().set(Math.floor(x), Math.floor(y), Math.floor(z));
-      const hora = ((this.bot.time?.timeOfDay ?? 6000) / 24000) * Math.PI * 2;
-      const dia = /overworld|survival/.test(this.bot.game.dimension) ? Math.min(1, Math.max(0.25, Math.sin(hora) * 2 + 0.6)) : 0.3;
-      const nivel = Math.max(this.bot.world.getBlockLight(sitio), this.bot.world.getSkyLight(sitio) * dia) / 15;
-      return 0.12 + (0.88 * nivel) / (4 - 3 * nivel);
-    } catch {
-      return 1;
-    }
-  }
+  luz(sitio) { return window.pgtLuz?.en(...sitio) ?? [1, 1, 1]; }
 
   solido(x, y, z) {
     const sitio = this.bot.entity.position.clone().set(Math.floor(x), Math.floor(y), Math.floor(z));
@@ -383,7 +373,7 @@ class Motor {
       this.puntos[n * 3 + 1] = a.de[1] + (a.p[1] - a.de[1]) * parte - oy;
       this.puntos[n * 3 + 2] = a.de[2] + (a.p[2] - a.de[2]) * parte - oz;
       const fin = a.hacia ? Math.min(1, edad / a.vida) : 0;
-      for (let i = 0; i < 3; i += 1) this.colores[n * 4 + i] = (a.hacia ? a.color[i] + (a.hacia[i] - a.color[i]) * fin : a.color[i]) * a.luz;
+      for (let i = 0; i < 3; i += 1) this.colores[n * 4 + i] = (a.hacia ? a.color[i] + (a.hacia[i] - a.color[i]) * fin : a.color[i]) * a.luz[i];
       this.colores[n * 4 + 3] = a.apaga && a.edad > a.vida / 2 ? a.alfa * (1 - (edad - a.vida / 2) / a.vida) : a.alfa;
       const [u, v, lado] = this.lamina.sitio(casilla);
       this.trozos[n * 4] = u + a.trozo[0] * lado * 0.5;

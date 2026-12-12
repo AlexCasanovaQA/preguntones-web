@@ -63,6 +63,8 @@ export default function () {
       if (parte.material.map === puesto) continue;
       parte.material = parte.material.clone();
       parte.material.map = puesto;
+      // La luz se reparte por materiales: este es nuevo y hay que apuntarlo.
+      window.world?.entityLightController?.invalidateFromDescendant(parte);
     }
   };
 

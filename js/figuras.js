@@ -39,6 +39,7 @@ class Taller {
   constructor(bot) {
     this.bot = bot;
     this.figuras = new Map();
+    window.pgtFiguras = this.figuras;
     this.formas = new Map();
     this.texturas = new Map();
     bot.on('entityGone', (entidad) => this.quitar(entidad.id));
@@ -93,6 +94,7 @@ class Taller {
 
   pintar() {
     const ahora = performance.now();
+    window.pgtCochera?.montados(ahora);
     for (const [id, figura] of this.figuras) {
       if (this.bot.entities[id] !== figura.entidad) this.quitar(id);
       else figura.pintar(ahora);
@@ -306,15 +308,14 @@ class Figura {
 
   // La fija trae dos partes: la de los faroles, que no cambia, y la del cielo, que de noche se apaga.
   luzFija() {
-    const cielo = this.motor.entityLightController?.skyLevel ?? 1;
-    const nivel = Math.max((this.fija >> 4) & 15, ((this.fija >> 20) & 15) * cielo) / 15;
-    const luz = Math.max(0.12, nivel / (4 - 3 * nivel));
+    const color = window.pgtLuz?.alumbra(((this.fija >> 4) & 15) / 15, ((this.fija >> 20) & 15) / 15) ?? [1, 1, 1];
+    const luz = color.map((c) => c.toFixed(3)).join();
     if (luz === this.luz) return;
     this.luz = luz;
     this.pieza.traverse((parte) => {
       if (!parte.material) return;
       if (parte.material === this.motor.material) parte.material = parte.material.clone();
-      parte.material.color.setScalar(luz);
+      parte.material.color.setRGB(...color);
     });
   }
 
@@ -339,13 +340,20 @@ class Figura {
     return { propio, x: sitio.x, y: sitio.y + (monta.height ?? 1.8), z: sitio.z };
   }
 
-  pintar(ahora) {
-    const { sitio, rumbo, pose, grupo } = this;
+  // Dónde va en este momento, entre el último sitio que mandó el servidor y el de antes.
+  vaPor(ahora) {
+    const { sitio } = this;
     const parte = sitio.dura ? Math.min(1, (ahora - sitio.desde) / sitio.dura) : 1;
     sitio.es.lerpVectors(sitio.de, sitio.a, parte);
+    return parte;
+  }
+
+  pintar(ahora) {
+    const { sitio, rumbo, pose, grupo } = this;
+    const parte = this.vaPor(ahora);
     rumbo.es.slerpQuaternions(rumbo.de, rumbo.a, parte);
     const monta = this.montada();
-    const donde = monta ?? sitio.es;
+    const donde = monta ?? (this.empuje ? sitio.es.add(this.empuje) : sitio.es);
     grupo.position.set(donde.x, donde.y, donde.z);
 
     // Se mide con el sitio del mundo: el del grupo, ya puesto, se cuenta desde el origen de la escena, que se mueve.

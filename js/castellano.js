@@ -230,10 +230,10 @@ function ponerIdioma(registro, textos) {
   nombrar(registro.entitiesArray, 'entity.minecraft.');
   nombrar(registro.enchantmentsArray, 'enchantment.minecraft.');
   // Los efectos los escribe el cliente en la pantalla por su nombre inglés.
-  for (const { displayName: ingles } of registro.effectsArray || []) {
+  for (const { name, displayName: ingles } of registro.effectsArray || []) {
     const clave = ingles === 'Bad Luck' ? 'unluck' : ingles.toLowerCase().replace(/'/g, '').replace(/ /g, '_');
     const nombre = textos['effect.minecraft.' + clave];
-    if (nombre) LETREROS[ingles] ??= nombre;
+    if (nombre) { LETREROS[ingles] ??= nombre; LETREROS[name] ??= nombre; }
   }
 }
 

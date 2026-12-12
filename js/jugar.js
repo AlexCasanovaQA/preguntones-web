@@ -26,6 +26,10 @@ const JUGAR = {
     inventoryJei: false,
     inventoryNotes: false,
     vanillaLook: true,
+    // En Minecraft las orejas son de una sola cuenta. El cliente se las ponía a cualquiera con algo pintado en ese trozo de la skin.
+    renderEars: false,
+    // El recuadro del bloque al que se apunta, negro. En creativo lo ponía azul.
+    highlightBlockColor: 'classic',
     colorGrading: 'off',
     sunShadows: 'off',
     wavingGrass: false,
@@ -42,24 +46,26 @@ const JUGAR = {
     codigo: 'js/en-el-juego.js?v=2',
     estilo: 'css/en-el-juego.css?v=2',
     oficial: 'js/oficial.js?v=1',
-    castellano: 'js/castellano.js?v=2',
-    aldeanos: 'js/aldeanos.js?v=1',
+    castellano: 'js/castellano.js?v=3',
+    aldeanos: 'js/aldeanos.js?v=2',
     rendimiento: 'js/rendimiento.js?v=1',
-    conducir: 'js/conducir.js?v=1',
+    conducir: 'js/conducir.js?v=2',
     punteria: 'js/punteria.js?v=1',
     objetos: 'js/objetos.js?v=1',
     capas: 'js/capas.js?v=1',
     estandartes: 'js/estandartes.js?v=1',
-    arreglos: 'js/arreglos.js?v=1',
+    arreglos: 'js/arreglos.js?v=2',
     pesca: 'js/pesca.js?v=1',
-    cielos: 'js/cielos.js?v=1',
-    criaturas: 'js/criaturas.js?v=1',
-    particulas: 'js/particulas.js?v=2',
+    cielos: 'js/cielos.js?v=2',
+    criaturas: 'js/criaturas.js?v=2',
+    particulas: 'js/particulas.js?v=3',
     frontera: 'js/frontera.js?v=1',
-    clima: 'js/clima.js?v=1',
+    luz: 'js/luz.js?v=1',
+    brillo: 'js/brillo.js?v=1',
+    clima: 'js/clima.js?v=2',
     sonidos: 'js/sonidos.js?v=1',
     nombres: 'js/sonidos.json?v=1',
-    figuras: 'js/figuras.js?v=1',
+    figuras: 'js/figuras.js?v=2',
     modelos: 'js/figuras.json?v=1',
   },
   // Distancia de visión, en chunks. El botón del lanzador pasa de una a otra. La automática empieza según el equipo
@@ -143,7 +149,7 @@ const JUGAR = {
   const rendimiento = leer(JUGAR.dentro.rendimiento)
     .then((codigo) => ({ name: 'preguntones-rendimiento', version: '1', scriptMainUnstable: 'const VISTA = ' + JSON.stringify({ inicio }) + ';\n' + codigo }));
   // Si falla una parte, las otras entran igual: sin menús propios hay cofres, y sin figuras se juega.
-  const dentro = Promise.allSettled([suelto('oficial'), suelto('castellano'), menus, suelto('conducir'), suelto('punteria'), suelto('objetos'), suelto('capas'), suelto('estandartes'), suelto('arreglos'), suelto('pesca'), suelto('cielos'), suelto('criaturas'), suelto('particulas'), suelto('frontera'), suelto('clima'), sonidos, figuras, suelto('aldeanos'), rendimiento])
+  const dentro = Promise.allSettled([suelto('oficial'), suelto('castellano'), menus, suelto('conducir'), suelto('punteria'), suelto('objetos'), suelto('capas'), suelto('estandartes'), suelto('arreglos'), suelto('pesca'), suelto('cielos'), suelto('criaturas'), suelto('particulas'), suelto('frontera'), suelto('luz'), suelto('brillo'), suelto('clima'), sonidos, figuras, suelto('aldeanos'), rendimiento])
     .then((partes) => partes.filter((parte) => parte.status === 'fulfilled').map((parte) => parte.value));
   window.addEventListener('message', (evento) => {
     if (evento.origin !== origenCliente || evento.source !== marco.contentWindow) return;

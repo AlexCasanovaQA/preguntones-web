@@ -4,6 +4,16 @@
 // y se le dice al servidor dónde van, que es lo que hace el juego de siempre.
 const RAD = Math.PI / 180;
 const EJES = ['x', 'y', 'z'];
+// El cliente sienta a todo el mundo encima de la cabeza del animal. Estas son las alturas de Minecraft para tamaño normal,
+// sin los 0,6 que baja quien se sienta; comprobadas contra el servidor.
+const LOMO = {
+  horse: 1.44375, donkey: 1.1125, mule: 1.2125, skeleton_horse: 1.31875, zombie_horse: 1.31875, pig: 0.86875, strider: 1.7,
+  camel: 2, llama: 1.37, trader_llama: 1.37, ghast: 4, happy_ghast: 4, armor_stand: 1.975,
+};
+const SE_HUNDE = 0.6;
+// La figura del dragón va esto por encima de los pies de quien lo lleva.
+const SOBRE_EL_LOMO = 0.65;
+const PULSO = 50;
 
 export default function () {
   window.customEvents.on('mineflayerBotCreated', () => {
@@ -18,6 +28,8 @@ class Cochera {
     this.sillas = new Map();
     this.llevada = null;
     this.alto = 0;
+    this.dragones = new Map();
+    this.asiento = null;
     const conexion = bot._client;
     const mandar = conexion.write.bind(conexion);
     conexion.write = (nombre, datos) => {
@@ -62,9 +74,16 @@ class Cochera {
       this.llevada.corregir(datos);
       mandar('vehicle_move', this.llevada.parte());
     });
+    bot.on('entityMoved', (entidad) => {
+      if (entidad !== bot.vehicle) return;
+      this.sentar(entidad);
+      if (this.asiento?.silla === entidad) this.asiento.llega(entidad.position);
+    });
+    bot.on('mount', () => this.sentar(bot.vehicle));
     bot.on('entityGone', (entidad) => {
       this.sillas.delete(entidad.id);
       this.atributos.delete(entidad.id);
+      this.dragones.delete(entidad.id);
     });
     this.sinParar();
     bot.on('physicsTickBegin', () => this.pulso());
@@ -97,6 +116,93 @@ class Cochera {
     }, 200);
   }
 
+  // Cuánto queda de los pies de la montura a los de quien la lleva. Nada, si el cliente ya lo sabe (barcas y vagonetas).
+  subida(monta) {
+    const lomo = LOMO[monta?.name];
+    return lomo === undefined ? null : lomo * (this.atributos.get(monta.id)?.scale?.value ?? 1) - SE_HUNDE;
+  }
+
+  sentar(monta) {
+    const sube = this.subida(monta);
+    if (sube !== null && this.bot.entity.vehicle === monta) this.bot.entity.position.y = monta.position.y + sube;
+  }
+
+  // El dragón es una figura y su jinete va en una silla invisible. El cliente mueve cada cosa a su aire: a los demás se les
+  // veía sentados en el aire, ocho bloques por detrás de su dragón, y el de uno mismo se adelantaba y se quedaba atrás.
+  // Lo llama figuras.js antes de pintar.
+  montados(ahora) {
+    const figuras = window.pgtFiguras;
+    const { entities } = window.world;
+    if (window.bot !== this.bot) return;
+    const yo = this.bot.entity;
+    const gente = new Set([yo, ...Object.values(this.bot.players).map(({ entity }) => entity)]);
+    for (const entity of gente) {
+      const mio = entity === yo;
+      const silla = mio ? this.bot.vehicle : entity?.vehicle;
+      if (!silla) continue;
+      const jinete = mio ? null : entities.entities[entity.id];
+      const sube = this.subida(silla);
+      if (jinete && sube !== null && entities.entities[silla.id]) {
+        const { x, y, z } = window.world.sceneOrigin.getWorldPosition(entities.entities[silla.id]);
+        jinete.position.set(x, y + sube, z);
+      }
+      if (silla.name !== 'armor_stand') continue;
+      if (!figuras.has(this.dragones.get(silla.id)?.entidad.id)) this.dragones.set(silla.id, this.dragonDe(silla, figuras));
+      const dragon = this.dragones.get(silla.id);
+      if (!dragon) continue;
+      if (mio) {
+        if (this.asiento?.silla !== silla) this.sentarme(silla, dragon, figuras);
+        continue;
+      }
+      if (!jinete) continue;
+      dragon.vaPor(ahora);
+      const { x, y, z } = dragon.sitio.es;
+      jinete.position.set(x, y - SOBRE_EL_LOMO, z);
+    }
+    if (this.asiento) this.volar(ahora);
+  }
+
+  sentarme(silla, dragon, figuras) {
+    this.levantarme();
+    this.asiento = new Asiento(silla, this.subida(silla));
+    this.asiento.dragon = dragon;
+    // Las piezas nacen seguidas: el cuerpo, los ojos, las alas y la cola.
+    this.asiento.piezas = [...figuras.values()].filter(({ entidad }) => !entidad.vehicle
+      && Math.abs(entidad.id - dragon.entidad.id) < 6 && entidad.position.distanceTo(dragon.entidad.position) < 8);
+    for (const pieza of this.asiento.piezas) pieza.empuje = new window.THREE.Vector3();
+  }
+
+  levantarme() {
+    for (const pieza of this.asiento?.piezas ?? []) pieza.empuje = null;
+    this.asiento = null;
+  }
+
+  // La vista y el dragón propios salen de la misma cuenta, así que van siempre juntos y sin tirones.
+  volar(ahora) {
+    const { asiento } = this;
+    const motor = window.world;
+    if (this.bot.vehicle !== asiento.silla || !motor.sceneOrigin) return this.levantarme();
+    const [x, y, z] = asiento.en(ahora);
+    const ojo = y + (motor.playerStateReactive?.eyeHeight ?? 1.62);
+    motor.currentPosTween?.stop();
+    Object.assign(motor.cameraWorldPos, { x, y: ojo, z });
+    motor.sceneOrigin.update(x, ojo, z);
+    motor.cameraObject.position.set(0, 0, 0);
+    motor.entities.playerEntity?.position.set(x, y, z);
+    asiento.dragon.vaPor(ahora);
+    const { es } = asiento.dragon.sitio;
+    for (const { empuje } of asiento.piezas) empuje.set(x - es.x, y + SOBRE_EL_LOMO - es.y, z - es.z);
+    return undefined;
+  }
+
+  // El cuerpo y los ojos son dos figuras en el mismo punto: por eso se le reconoce.
+  dragonDe(silla, figuras) {
+    const cerca = [...figuras.values()].filter(({ entidad }) => !entidad.vehicle && entidad.position.distanceTo(silla.position) < 8);
+    const pares = cerca.filter((una) => cerca.some((otra) => otra !== una && otra.entidad.position.distanceTo(una.entidad.position) < 0.01));
+    const lejos = ({ entidad }) => entidad.position.distanceTo(silla.position);
+    return pares.sort((a, b) => lejos(a) - lejos(b))[0];
+  }
+
   // Al montar, el cliente se queda quieto hasta que el servidor lo recoloque, salvo en lo que llama «boat», que hoy ya no
   // se llama así. Si la recolocación llegó antes, no vuelve a moverse ni se puede bajar. Durante ese aviso ve una barca suya.
   sinParar() {
@@ -120,7 +226,10 @@ class Cochera {
     const { bot } = this;
     const monta = bot.vehicle;
     // Quien va montado no pisa el suelo. El cliente sigue diciendo que sí, y el antitrampas lo tomaba por trampa.
-    if (monta) bot.entity.onGround = false;
+    if (monta) {
+      bot.entity.onGround = false;
+      this.sentar(monta);
+    }
     if (!monta || bot.entity.vehicle !== monta || (monta.passengers?.length && monta.passengers[0]?.id !== bot.entity.id)) {
       this.llevada = null;
       return;
@@ -134,7 +243,7 @@ class Cochera {
       this.llevada = null;
       return;
     }
-    const alto = bot.entity.position.y - monta.position.y;
+    const alto = this.subida(monta) ?? bot.entity.position.y - monta.position.y;
     this.alto = alto;
     this.llevada.paso();
     if (this.llevada.remos) this.mandar('steer_boat', this.llevada.remos());
@@ -150,6 +259,48 @@ class Cochera {
     // Al ghast feliz, que es más nuevo que el cliente, el servidor lo manda como ghast.
     if (/ghast$/.test(name)) return Ghast;
     return null;
+  }
+}
+
+// Los sitios de la silla llegan veinte veces por segundo y a destiempo. Se recorren con dos de reserva y a paso constante.
+class Asiento {
+  constructor(silla, alto) {
+    const { x, y, z } = silla.position;
+    this.silla = silla;
+    this.alto = alto;
+    this.puntos = [[x, y + alto, z]];
+    this.va = 0;
+    this.ritmo = 1;
+  }
+
+  llega({ x, y, z }) {
+    const nuevo = [x, y + this.alto, z];
+    const ultimo = this.puntos[this.puntos.length - 1];
+    const salto = Math.hypot(...nuevo.map((n, i) => n - ultimo[i]));
+    if (salto < 0.001) return;
+    if (salto > 12) {
+      this.puntos = [nuevo];
+      this.va = 0;
+      return;
+    }
+    this.puntos.push(nuevo);
+    if (this.puntos.length === 2) this.sale = performance.now() + 2 * PULSO;
+  }
+
+  en(ahora) {
+    const pasa = Math.min(ahora - (this.reloj ?? ahora), 200) / PULSO;
+    this.reloj = ahora;
+    const quedan = this.puntos.length - 1 - this.va;
+    if (quedan > 0 && ahora >= this.sale) {
+      this.ritmo += (Math.min(Math.max(1 + (quedan - 2) * 0.2, 0.5), 3) - this.ritmo) * Math.min(pasa, 1);
+      this.va = Math.min(this.va + pasa * this.ritmo, this.puntos.length - 1);
+      while (this.va >= 1) {
+        this.puntos.shift();
+        this.va -= 1;
+      }
+    }
+    const [de, a = de] = this.puntos;
+    return de.map((n, i) => n + (a[i] - n) * this.va);
   }
 }
 

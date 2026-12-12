@@ -1753,7 +1753,9 @@ ul.etiquetas {
 
 /* Portada con el tráiler arriba y la página de jugar en el navegador. */
 .trailer-portada {
-  margin: 0 0 1.5rem;
+  margin: 0 auto 1.5rem;
+  /* El vídeo cede alto para que «Jugar ahora» se vea sin bajar. */
+  max-width: max(560px, calc((100svh - 450px) * 16 / 9));
 }
 
 .boton-jugar {

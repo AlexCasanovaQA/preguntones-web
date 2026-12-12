@@ -8,6 +8,7 @@ export default function () {
   window.customEvents.on('mineflayerBotCreated', () => {
     const bot = window.bot;
     bot._client.prependListener('open_sign_entity', ({ location, isFrontText }) => { cartel = { location, cara: isFrontText === false ? 'back_text' : 'front_text' }; });
+    seguirSiendo(window.bot);
     cuadrar(bot);
     planear(bot);
     empujar(bot);
@@ -137,6 +138,18 @@ function otraMano() {
 // Lo que vuela (el corcho de la caña, una perla, un huevo) lo mueve el cliente por su cuenta entre aviso y aviso, y cada
 // aviso del servidor lo sumaba encima: acababa metros más allá. Antes de sumar se le devuelve al sitio del último aviso.
 const PASO = 4096;
+
+// Al cambiar de mundo el cliente borra a todo el mundo de su lista, también a quien juega, y lo siguiente que manda el servidor
+// para él va a una ficha nueva que nadie mira: ni pociones, ni el empujón de un golpe, ni montarse.
+function seguirSiendo(bot) {
+  bot.on('worldSwitch', () => queueMicrotask(() => {
+    const { entity } = bot;
+    if (!entity) return;
+    entity.isValid = true;
+    entity.effects = {};
+    bot.entities[entity.id] = entity;
+  }));
+}
 
 function cuadrar(bot) {
   const sitios = new Map();

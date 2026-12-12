@@ -35,8 +35,22 @@ export default function () {
       if (nombre === 'end_crystal') setTimeout(() => cristal(this.entities[id]), 0);
       else if (ROPA[nombre]) setTimeout(() => vestir(this.entities[id], DIBUJOS + ROPA[nombre] + '.png'), 0);
       setTimeout(() => tallar(this.entities[id], nombre, id), 0);
+      for (const rato of [0, 1000]) setTimeout(() => porLosDosLados(this.entities[id]), rato);
     };
   }, CADA);
+}
+
+// En Minecraft las criaturas se pintan por las dos caras. El cliente solo pintaba la de fuera, y lo que no tiene grosor
+// desaparecía por un lado: al dragón no se le veían las alas desde abajo.
+function porLosDosLados(grupo) {
+  grupo?.children.find((pieza) => pieza.name === 'mesh')?.traverse(({ material }) => {
+    for (const tela of [].concat(material ?? [])) {
+      if (tela.side === window.THREE.DoubleSide) continue;
+      tela.side = window.THREE.DoubleSide;
+      tela.forceSinglePass = true;
+      tela.needsUpdate = true;
+    }
+  });
 }
 
 // El cliente pone la escala de las crías en ese mismo grupo, cada vez que la mira: se le multiplica la que pida.
