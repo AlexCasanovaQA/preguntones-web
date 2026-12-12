@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Preguntones: un servidor de Minecraft</title>
-  <meta name="description" content="Servidor de Minecraft en español que se juega en el navegador, sin instalar nada. Un mundo que no se borra, tu terreno donde quieras y la XO los sábados. Sin cuenta de Minecraft. Jugar es gratis.">
+  <meta name="description" content="Servidor de Minecraft Java en español. Un mundo que no se borra, tu terreno donde quieras y la XO los sábados. Dirección: play.preguntones.es. Jugar es gratis.">
   <meta name="theme-color" content="#07140e">
   <link rel="icon" href="img/marca.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,6 @@
       <button class="menu-abrir" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="cuando-cerrado">Menú</span><span class="cuando-abierto">Cerrar</span></button>
       <nav class="menu" id="menu-principal" aria-label="Principal">
         <a href="index.html" aria-current="page">Inicio</a>
-        <a href="jugar.html">Jugar</a>
         <a href="entrar.html">Cómo entrar</a>
         <a href="plano.html">El mundo</a>
         <a href="normas.html">Normas</a>
@@ -38,33 +37,38 @@
           <source src="video/preguntones-trailer.mp4?v=3" type="video/mp4">
         </video>
       </figure>
-      <p class="estado"><span class="punto" aria-hidden="true"></span> Minecraft en el navegador · sin instalar nada · sin cuenta de Minecraft</p>
+      <p class="estado"><span class="punto" aria-hidden="true"></span> Minecraft Java <span data-campo="clientes">26.1, 26.2 o 26.3</span> · en español · gratis</p>
       <h1 id="titulo">Preguntones</h1>
       <p class="entradilla">Un servidor de Minecraft en español. Apareces en el pueblo, sales al mundo y marcas tu terreno donde quieras. Lo que construyes no se borra. Jugar es gratis.</p>
       <div class="portada-acciones">
-        <a class="boton boton-jugar" href="jugar.html">Jugar ahora</a>
-        <a class="boton boton-linea" href="entrar.html">Cómo entrar</a>
+        <button class="ip-capsula" type="button" data-copiar-ip>
+          <span class="ip-icono" aria-hidden="true"></span>
+          <span data-campo="hostname">play.preguntones.es</span>
+          <span class="ip-accion">Copiar</span>
+        </button>
+        <p class="copiado" hidden>Copiado. Pégalo en Multijugador, en Dirección del servidor.</p>
+        <a class="boton boton-jugar" href="entrar.html">Cómo entrar</a>
         <a class="boton boton-discord" href="https://discord.gg/ZjcnvSkqsQ" data-campo="discord" data-campo-modo="solo-href"><span class="icono-discord" aria-hidden="true"></span> Unirse al Discord</a>
       </div>
-      <p class="meta-juego">Pulsas Jugar, eliges un nombre y estás dentro. Va mejor en un ordenador, con teclado y ratón. En el móvil también se abre.</p>
+      <p class="meta-juego">Abre Minecraft Java, ve a Multijugador y añade <strong data-campo="hostname">play.preguntones.es</strong>. La primera vez te inventas una contraseña para el servidor.</p>
     </section>
 
     <section class="seccion" aria-labelledby="pasos">
       <p class="kicker">Para entrar</p>
-      <h2 class="titulo" id="pasos">Tres pasos, sin instalar nada</h2>
+      <h2 class="titulo" id="pasos">Tres pasos con Minecraft Java</h2>
       <ol class="pasos-foto tres">
         <li>
-          <img src="img/paso-1-java.jpg" alt="Un ordenador con un bloque de hierba en la pantalla">
+          <img src="img/paso-2-servidor.jpg" alt="Una lista de servidores con el interrogante verde y oro marcado">
           <div class="paso-texto">
-            <h3>Pulsa Jugar</h3>
-            <p>Eliges un nombre y el juego se abre en esta misma web.</p>
+            <h3>Añade el servidor</h3>
+            <p>En Multijugador, Añadir servidor y la dirección <strong data-campo="hostname">play.preguntones.es</strong>. Versión <span data-campo="clientes">26.1, 26.2 o 26.3</span>.</p>
           </div>
         </li>
         <li>
           <img src="img/paso-4-discord.jpg" alt="Un candado de oro abriéndose bajo un bocadillo con cuatro casillas">
           <div class="paso-texto">
             <h3>Inventa una contraseña</h3>
-            <p>Te la pide la primera vez. Guarda tu nombre, tu terreno y tus cosas.</p>
+            <p>La primera vez escribes <strong>/register</strong> y una contraseña, dos veces. Guarda tu nombre, tu terreno y tus cosas.</p>
           </div>
         </li>
         <li>
@@ -243,16 +247,12 @@
       <h2 class="titulo" id="preguntas">Preguntas rápidas</h2>
       <div class="preguntas dos">
         <details class="pregunta">
-          <summary>¿Necesito cuenta de Minecraft?</summary>
-          <div><p>No. El servidor no la comprueba. Eliges un nombre y, la primera vez que entras, te inventas una contraseña para Preguntones.</p></div>
+          <summary>¿Qué Minecraft necesito?</summary>
+          <div><p>Minecraft Java, el de ordenador, en la versión <span data-campo="clientes">26.1, 26.2 o 26.3</span>. La primera vez que entras te inventas una contraseña para Preguntones.</p></div>
         </details>
         <details class="pregunta">
-          <summary>¿Puedo entrar con mi Minecraft?</summary>
-          <div><p>No. Preguntones se juega solo en el navegador, en <a href="jugar.html">Jugar</a>. Ni con Minecraft Java ni con el de consola, móvil o la Microsoft Store. Así entra cualquiera, tenga o no el juego.</p></div>
-        </details>
-        <details class="pregunta">
-          <summary>¿Y desde el móvil?</summary>
-          <div><p>Se abre en el navegador del móvil, con botones en la pantalla. Ponlo en horizontal. Donde mejor va es en un ordenador, con teclado y ratón.</p></div>
+          <summary>¿Y desde el móvil o la consola?</summary>
+          <div><p>Por ahora no: el móvil, la consola y la Microsoft Store son otra edición, Bedrock. Se entra con Minecraft Java en el ordenador. Si eso cambia, lo diremos aquí y en el Discord.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Se borra lo que construyo?</summary>
@@ -260,7 +260,7 @@
         </details>
         <details class="pregunta">
           <summary>¿Puedo construir con un amigo?</summary>
-          <div><p>Sí. Ponte dentro de tu terreno, abre el menú con la tecla N, pulsa Terreno y luego Quién construye. Ahí das permiso y lo quitas.</p></div>
+          <div><p>Sí. Ponte dentro de tu terreno y escribe <strong>/terreno</strong>: en Quién construye das permiso y lo quitas. También con <strong>/terreno amigo</strong> y su nombre.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Cuándo se reinicia el servidor?</summary>
@@ -268,15 +268,11 @@
         </details>
         <details class="pregunta">
           <summary>¿Cómo me muevo de un sitio a otro?</summary>
-          <div><p>Pulsa la tecla N, o el botón Menú de arriba a la izquierda. Desde ahí vas al pueblo, al mapa de recursos o a tus banderas. El viaje tarda 5 segundos.</p></div>
+          <div><p>Pulsa Escape y el botón dorado <strong>Preguntones</strong>, o escribe <strong>/menu</strong>. Desde ahí vas al pueblo, al mapa de recursos o a tus banderas. El viaje tarda 5 segundos.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Qué pasa si muero?</summary>
           <div><p>Tus cosas se quedan en una tumba con tu nombre que solo abres tú. Al reaparecer puedes volver al sitio gratis, o pagar de 80 a 480 duros para que la tumba entre en el inventario sin ir a buscarla.</p></div>
-        </details>
-        <details class="pregunta">
-          <summary>¿Se ve igual que Minecraft?</summary>
-          <div><p>Casi. Es el mismo mundo y se juega igual, pero algunos objetos propios del servidor salen con el dibujo de siempre.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Puedo cambiar mi skin?</summary>
@@ -292,10 +288,15 @@
     <section class="cierre" aria-labelledby="listo">
       <p class="kicker">Entrar</p>
       <h2 class="titulo" id="listo">Te esperamos en la plaza</h2>
-      <p class="entradilla">Pulsa Jugar, elige un nombre y entras. No hay que descargar nada.</p>
+      <p class="entradilla">Minecraft Java, Multijugador y <strong data-campo="hostname">play.preguntones.es</strong>. Jugar es gratis.</p>
       <div class="portada-acciones">
-        <a class="boton boton-jugar" href="jugar.html">Jugar ahora</a>
-        <a class="boton" href="entrar.html">Cómo entrar</a>
+        <button class="ip-capsula" type="button" data-copiar-ip>
+          <span class="ip-icono" aria-hidden="true"></span>
+          <span data-campo="hostname">play.preguntones.es</span>
+          <span class="ip-accion">Copiar</span>
+        </button>
+        <p class="copiado" hidden>Copiado. Pégalo en Multijugador, en Dirección del servidor.</p>
+        <a class="boton boton-jugar" href="entrar.html">Cómo entrar</a>
         <a class="boton boton-discord" href="https://discord.gg/ZjcnvSkqsQ" data-campo="discord" data-campo-modo="solo-href"><span class="icono-discord" aria-hidden="true"></span> Unirse al Discord</a>
       </div>
     </section>
@@ -322,10 +323,10 @@
           <li><a href="https://discord.gg/ZjcnvSkqsQ" data-campo="discord" data-campo-modo="solo-href">Discord</a></li>
         </ul>
       </nav>
-      <p>Se juega en el navegador: <a href="jugar.html">Jugar</a> · La XO: <span data-campo="cita">sábado a las 21:30, hora de Madrid</span>.</p>
+      <p>Dirección: <strong data-campo="hostname">play.preguntones.es</strong>, con Minecraft Java <span data-campo="clientes">26.1, 26.2 o 26.3</span> · La XO: <span data-campo="cita">sábado a las 21:30, hora de Madrid</span>.</p>
     </div>
   </footer>
-  <script src="js/identidad.js"></script>
-  <script src="js/sitio.js"></script>
+  <script src="js/identidad.js?v=2"></script>
+  <script src="js/sitio.js?v=2"></script>
 </body>
 </html>

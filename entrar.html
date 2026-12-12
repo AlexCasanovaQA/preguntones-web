@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo entrar · Preguntones</title>
-  <meta name="description" content="Cómo entrar en Preguntones: abres la web, pulsas Jugar y eliges un nombre. Se juega en el navegador, sin instalar nada y sin cuenta de Minecraft.">
+  <meta name="description" content="Cómo entrar en Preguntones con Minecraft Java 26.1, 26.2 o 26.3: Multijugador, Añadir servidor y la dirección play.preguntones.es. Jugar es gratis.">
   <meta name="theme-color" content="#07140e">
   <link rel="icon" href="img/marca.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,6 @@
       <button class="menu-abrir" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="cuando-cerrado">Menú</span><span class="cuando-abierto">Cerrar</span></button>
       <nav class="menu" id="menu-principal" aria-label="Principal">
         <a href="index.html">Inicio</a>
-        <a href="jugar.html">Jugar</a>
         <a href="entrar.html" aria-current="page">Cómo entrar</a>
         <a href="plano.html">El mundo</a>
         <a href="normas.html">Normas</a>
@@ -30,35 +29,60 @@
     </div>
   </header>
   <main id="contenido" class="envoltorio medio" tabindex="-1">
-    <p class="kicker">En el navegador</p>
+    <p class="kicker">Con Minecraft Java</p>
     <h1>Cómo entrar</h1>
-    <p class="entradilla">Preguntones se juega en esta web. No se instala nada y no hace falta cuenta de Minecraft.</p>
-    <p><a class="boton boton-jugar" href="jugar.html">Jugar ahora</a></p>
+    <p class="entradilla">Se entra con Minecraft Java, el de ordenador, en Multijugador. Jugar es gratis.</p>
+
+    <section class="tira" aria-label="Datos para copiar">
+      <div>
+        <p class="kicker">Dirección del servidor</p>
+        <p class="ip" data-campo="hostname">play.preguntones.es</p>
+        <button class="boton boton-chico" type="button" data-copiar-ip>Copiar dirección</button>
+        <p class="copiado" hidden>Copiado. Pégalo en Multijugador, en Dirección del servidor.</p>
+      </div>
+      <div>
+        <p class="kicker">Versión</p>
+        <p class="ip" data-campo="clientes">26.1, 26.2 o 26.3</p>
+      </div>
+      <div>
+        <p class="kicker">Puerto</p>
+        <p class="ip">No hace falta</p>
+      </div>
+    </section>
 
     <section class="seccion" aria-labelledby="pasos">
-      <h2 class="titulo" id="pasos">Tres pasos</h2>
+      <h2 class="titulo" id="pasos">Cuatro pasos</h2>
       <ol class="pasos-foto grande">
         <li>
           <img src="img/paso-1-java.jpg" alt="Un ordenador con un bloque de hierba en la pantalla">
           <div class="paso-texto">
-            <h3>Pulsa Jugar y elige un nombre</h3>
-            <p>De 3 a 16 letras, números o guion bajo. Usa siempre el mismo: es tu cuenta en el servidor.</p>
-            <p>El juego se abre ahí mismo. Pulsa su botón, «Jugar» o «Connect», y espera a que cargue el pueblo.</p>
+            <h3>Abre Minecraft Java</h3>
+            <p>Es el Minecraft de ordenador, en la versión <strong data-campo="clientes">26.1, 26.2 o 26.3</strong>. En el lanzador vale la que ya tengas dentro de ese rango.</p>
+            <p>El móvil, la consola y la Microsoft Store son otra edición, Bedrock, y por ahora no entran.</p>
+          </div>
+        </li>
+        <li>
+          <img src="img/paso-2-servidor.jpg" alt="Una lista de servidores con el interrogante verde y oro marcado">
+          <div class="paso-texto">
+            <h3>Añade el servidor</h3>
+            <p>En el juego, Multijugador y luego Añadir servidor. En Dirección del servidor escribe <strong data-campo="hostname">play.preguntones.es</strong>, sin dos puntos ni números detrás. El nombre puede ser el que quieras.</p>
+            <p>Si en la lista sale el interrogante verde y oro, está bien puesto.</p>
+          </div>
+        </li>
+        <li>
+          <img src="img/paso-3-pack.jpg" alt="Un cofre abierto del que salen bloques, con una marca verde encima">
+          <div class="paso-texto">
+            <h3>Acepta el pack</h3>
+            <p>Al conectar, el juego te pregunta si quieres el pack de recursos del servidor. Dale a Sí: con el pack se ven los objetos y los personajes del servidor. Si dices que no, entras igual.</p>
+            <p>Si prefieres ponerlo a mano, puedes <a href="pack/cofre-venta.zip">bajar el pack</a>.</p>
           </div>
         </li>
         <li>
           <img src="img/paso-4-discord.jpg" alt="Un candado de oro abriéndose bajo un bocadillo con cuatro casillas">
           <div class="paso-texto">
             <h3>Inventa una contraseña</h3>
-            <p>La primera vez sale una ventana y la escribes dos veces. Que sea solo para Preguntones, no la de otra cuenta.</p>
-            <p>Las siguientes veces, la misma ventana te la pide para entrar. Si se cierra, escribe /login y tu contraseña en el chat, con la tecla T.</p>
-          </div>
-        </li>
-        <li>
-          <img src="img/mascota.jpg" alt="Un personaje con una pala de oro en las manos, de pie sobre la hierba, de noche, junto a un farol">
-          <div class="paso-texto">
-            <h3>Marca tu terreno</h3>
-            <p>Llevas una <strong>pala de oro</strong> y 256 bloques de regalo. A partir de 120 bloques del centro, clic derecho en una esquina y en la contraria, y ese suelo es tuyo. Lo explica <a href="plano.html">El mundo</a>.</p>
+            <p>La primera vez, ya dentro, sale una ventana: escribe una contraseña dos veces. Que sea solo para Preguntones, no la de Microsoft. Si la cierras, abre el chat y escribe <strong>/register</strong> y la contraseña, dos veces.</p>
+            <p>Las siguientes veces, la misma ventana te la pide. En el chat, <strong>/login</strong> y esa contraseña.</p>
           </div>
         </li>
       </ol>
@@ -68,10 +92,10 @@
       <article class="hoja">
         <h2>Ya estás dentro</h2>
         <ul>
-          <li>La tecla <strong>N</strong>, o el botón <strong>Menú</strong> de arriba a la izquierda, abre el panel: el pueblo, el mapa de recursos, tu terreno, el diario, el pase y la guía.</li>
+          <li>Pulsa Escape y el botón dorado <strong>Preguntones</strong>, o escribe <strong>/menu</strong>: el pueblo, el mapa de recursos, tu terreno, el diario, el pase y la guía.</li>
           <li>Apareces en la plaza del pueblo. <strong>PEPE</strong>, el enano que te sigue, te explica el servidor. <strong>/pepe</strong> lo saca si no está y lo cierra si está.</li>
           <li>Clic derecho en un aldeano y te abre lo suyo.</li>
-          <li>Dos toques seguidos al espacio y vuelas, en el mundo de siempre.</li>
+          <li>Llevas una <strong>pala de oro</strong> y 256 bloques de regalo. A partir de 120 bloques del centro, clic derecho en una esquina y en la contraria, y ese suelo es tuyo. Lo explica <a href="plano.html">El mundo</a>.</li>
           <li>Entras con 0 duros. Los primeros salen del <strong>cofre diario</strong> y del <strong>Pase de Batalla</strong>, el cartógrafo de la plaza.</li>
           <li>¿Sales con la skin por defecto? Escribe <strong>/skin set</strong> y el nombre de la skin que quieras.</li>
         </ul>
@@ -79,24 +103,18 @@
       </article>
 
       <article class="hoja">
-        <h2>Si no carga o va a tirones</h2>
+        <h2>Si no conecta</h2>
         <ul>
-          <li>Usa Chrome o Edge, al día, en un ordenador. Cierra las pestañas que no uses.</li>
-          <li>En <a href="jugar.html">Jugar</a>, baja la distancia de visión a Corta.</li>
-          <li>Si se queda en negro, ábrelo en una pestaña aparte: el enlace está en <a href="jugar.html">Jugar</a>, abajo.</li>
+          <li>La versión tiene que ser <span data-campo="clientes">26.1, 26.2 o 26.3</span>. Con otra, el servidor te lo dice al intentar entrar.</li>
+          <li>La dirección lleva «play» delante y nada detrás: <span data-campo="hostname">play.preguntones.es</span>. preguntones.es a secas es esta web.</li>
           <li>Cada día a las 06:00, hora de Madrid, el servidor se reinicia. Espera un par de minutos.</li>
         </ul>
         <p>Si sigue sin ir, escríbenos en el <a href="https://discord.gg/ZjcnvSkqsQ" data-campo="discord" data-campo-modo="solo-href">Discord</a>, canal soporte, con tu nombre del juego y lo que te sale en pantalla. Nunca te vamos a pedir la contraseña ni códigos.</p>
       </article>
 
       <article class="hoja">
-        <h2>Desde el móvil</h2>
-        <p>Se abre en el navegador del móvil, con botones en la pantalla. Ponlo en horizontal. Donde mejor va es en un ordenador, con teclado y ratón.</p>
-      </article>
-
-      <article class="hoja">
-        <h2>Con Minecraft Java, Bedrock o consola</h2>
-        <p>No se entra. El servidor es solo para el navegador: así entra cualquiera, tenga o no Minecraft. Si lo intentas con Minecraft Java, el juego te manda a esta web.</p>
+        <h2>Móvil, consola o Microsoft Store</h2>
+        <p>Esas versiones son otra edición, Bedrock, y por ahora no entran. Se entra con Minecraft Java en el ordenador. Si eso cambia, lo diremos aquí y en el Discord.</p>
       </article>
     </div>
   </main>
@@ -117,10 +135,10 @@
           <li><a href="https://discord.gg/ZjcnvSkqsQ" data-campo="discord" data-campo-modo="solo-href">Discord</a></li>
         </ul>
       </nav>
-      <p>Se juega en el navegador: <a href="jugar.html">Jugar</a> · La XO: <span data-campo="cita">sábado a las 21:30, hora de Madrid</span>.</p>
+      <p>Dirección: <strong data-campo="hostname">play.preguntones.es</strong>, con Minecraft Java <span data-campo="clientes">26.1, 26.2 o 26.3</span> · La XO: <span data-campo="cita">sábado a las 21:30, hora de Madrid</span>.</p>
     </div>
   </footer>
-  <script src="js/identidad.js"></script>
-  <script src="js/sitio.js"></script>
+  <script src="js/identidad.js?v=2"></script>
+  <script src="js/sitio.js?v=2"></script>
 </body>
 </html>

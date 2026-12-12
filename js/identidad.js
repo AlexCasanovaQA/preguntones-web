@@ -3,8 +3,12 @@
 (function () {
   window.IDENTIDAD = {
     nombre: "Preguntones",
+    hostname: "play.preguntones.es",
     version: "26.1.2",
+    clientes: "26.1, 26.2 o 26.3",
     discord: "https://discord.gg/ZjcnvSkqsQ",
+    // false hasta que Tebex esté enlazado con el servidor: sin enlace, se cobra y no se entrega.
+    tiendaAbierta: false,
     tiendaUrl: "https://preguntones.tebex.store/package/7805453",
     tiendaZorro: "https://preguntones.tebex.store/package/7818716",
     tiendaCorcel: "https://preguntones.tebex.store/package/7818721",

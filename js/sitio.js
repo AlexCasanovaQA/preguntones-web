@@ -42,7 +42,7 @@ function esTebex(url) {
   }
 
   var tienda = typeof datos.tiendaUrl === "string" ? datos.tiendaUrl.trim() : "";
-  var hayTienda = esTebex(tienda);
+  var hayTienda = datos.tiendaAbierta === true && esTebex(tienda);
   function marcar(nodo, oculto) {
     if (nodo) nodo.hidden = oculto;
   }
@@ -64,6 +64,61 @@ function esTebex(url) {
       var abierto = menuNav.classList.toggle("abierto");
       abrirMenu.setAttribute("aria-expanded", abierto ? "true" : "false");
     });
+  }
+
+  var copiadores = document.querySelectorAll("[data-copiar-ip]");
+  for (var c = 0; c < copiadores.length; c++) {
+    (function (copiar) {
+      copiar.addEventListener("click", function () {
+        var ip = datos.hostname || "play.preguntones.es";
+        var aviso = copiar.parentElement.querySelector(".copiado");
+        var accion = copiar.querySelector(".ip-accion");
+        var textoPrevio = accion ? accion.textContent : "";
+        var listo = false;
+        var mostrar = function () {
+          if (listo) {
+            return;
+          }
+          listo = true;
+          if (aviso) {
+            aviso.hidden = false;
+          }
+          if (accion) {
+            accion.textContent = "Copiado";
+            window.setTimeout(function () {
+              accion.textContent = textoPrevio;
+            }, 1800);
+          }
+        };
+        var porArea = function () {
+          var area = document.createElement("textarea");
+          area.value = ip;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.top = "0";
+          area.style.left = "0";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.focus();
+          area.select();
+          var ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch (error) {
+            ok = false;
+          }
+          document.body.removeChild(area);
+          if (ok) {
+            mostrar();
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ip).then(mostrar).catch(porArea);
+        } else {
+          porArea();
+        }
+      });
+    })(copiadores[c]);
   }
 
 })();
